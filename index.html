@@ -1815,14 +1815,14 @@ else{var __s=JSON.parse(localStorage.getItem('rpm_auth')||'null');if(__s&&__s.re
       <div id="a_mlist"></div>
       <h3>Tambah model</h3>
       <div class="row">
-        <div><label for="a_mid">Nama model (ID dari OpenRouter)</label><input id="a_mid" placeholder="contoh: google/gemini-2.5-flash" autocomplete="off" spellcheck="false"></div>
+        <div><label for="a_mid">Nama model (ID dari OpenRouter)</label><input id="a_mid" placeholder="contoh: gpt-4.1-mini, atau gemini/gemini-2.5-flash (Gemini langsung)" autocomplete="off" spellcheck="false"></div>
         <div><label for="a_mlabel">Nama tampilan (opsional)</label><input id="a_mlabel" placeholder="contoh: Flash (cepat)" maxlength="60"></div>
       </div>
       <div class="btns">
         <button type="button" class="ghost" id="a_muji">Uji model</button>
         <button type="button" id="a_madd">Tambah ke daftar</button>
       </div>
-      <p class="hint">Disarankan menekan <b>Uji model</b> dulu: server mencoba satu permintaan kecil untuk memastikan nama model benar dan kuota API key mencukupi. Gunakan ID OpenRouter berbentuk <b>penyedia/model</b>, mis. google/gemini-2.5-flash.</p>
+      <p class="hint">Disarankan menekan <b>Uji model</b> dulu: server mencoba satu permintaan kecil untuk memastikan nama model benar dan kuota API key mencukupi. Gunakan ID OpenRouter berbentuk <b>penyedia/model</b>, mis. google/gemini-2.5-flash. Untuk <b>Gemini langsung</b> (key dari Google AI Studio) awali dengan <b>gemini/</b>, mis. <b>gemini/gemini-2.5-flash</b>.</p>
       <div class="btns">
         <button type="button" id="a_msave">Simpan pengaturan model</button>
         <button type="button" class="ghost" id="a_mreset">Kembalikan daftar bawaan</button>
@@ -2927,7 +2927,7 @@ const DOC_CSS='body{font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:
 /* ---- pilih API key (key asli tetap di server, browser hanya mengirim nomor) ---- */
 let KEY_COUNT=null, KEY_SLOT='auto';
 try{ KEY_SLOT=localStorage.getItem('rpm_keyslot')||'auto'; }catch(e){}
-let GROQ_COUNT=0;
+let GROQ_COUNT=0, KEY_PROV=[];
 const isGroq=v=>/^g\d+$/.test(String(v));
 const slotName=v=>isGroq(v)?'Groq '+String(v).slice(1):'API KEY '+v;
 const keyTag=()=>KEY_SLOT==='auto'?'':' ('+slotName(KEY_SLOT)+')';
@@ -2936,7 +2936,7 @@ async function loadKeyCount(){
   try{
     const res=await fetch(aiUrl(),{method:'POST',headers:await authH({'Content-Type':'application/json'}),body:JSON.stringify({action:'info'})});
     const d=await res.json();
-    if(res.ok && Number.isInteger(d.keys) && d.keys>0){ KEY_COUNT=d.keys; GROQ_COUNT=Number.isInteger(d.groq)&&d.groq>0?d.groq:0; }
+    if(res.ok && Number.isInteger(d.keys) && d.keys>0){ KEY_COUNT=d.keys; KEY_PROV=Array.isArray(d.providers)?d.providers:[]; GROQ_COUNT=Number.isInteger(d.groq)&&d.groq>0?d.groq:0; }
   }catch(e){}
   return KEY_COUNT;
 }
@@ -2945,9 +2945,12 @@ async function pickKey(aksi,keep){
   list.innerHTML='<small>Memuat daftar API key…</small>'; $('keymsg').textContent='';
   $('keyok').disabled=true; ov.classList.add('on');
   const n=await loadKeyCount();
-  let cur=KEY_SLOT; if(cur!=='auto' && (!n || (isGroq(cur)?+String(cur).slice(1)>GROQ_COUNT:+cur>n))) cur='auto';
-  const opts=[['auto','Otomatis (bergiliran, pindah sendiri bila gagal)']];
-  for(let i=1;i<=(n||0);i++) opts.push([String(i),'API KEY '+i]);
+  /* hanya tampilkan key yang cocok dengan model terpilih: model berawalan gemini/ -> key Gemini, selain itu -> key RelayRouter/OpenRouter */
+  const gem=modelDipakai().startsWith('gemini/'), want=gem?'gemini':'relay';
+  const cocok=i=>!KEY_PROV.length||KEY_PROV[i-1]===want;
+  let cur=KEY_SLOT; if(cur!=='auto' && (!n || (isGroq(cur)?+String(cur).slice(1)>GROQ_COUNT:(+cur>n||!cocok(+cur))))) cur='auto';
+  const opts=[['auto','Otomatis (bergiliran, pindah sendiri bila gagal)'+(KEY_PROV.length?(gem?' - key Gemini':' - key RelayRouter/OpenRouter'):'')]];
+  for(let i=1;i<=(n||0);i++) if(cocok(i)) opts.push([String(i),'API KEY '+i+(KEY_PROV.length?(KEY_PROV[i-1]==='gemini'?' (Gemini)':' (RelayRouter/OpenRouter)'):'')]);
   for(let i=1;i<=(n?GROQ_COUNT:0);i++) opts.push(['g'+i,'Groq '+i+' (cadangan, hanya teks; model Gemini diabaikan)']);
   list.innerHTML=opts.map(o=>`<label><input type="radio" name="keyopt" value="${o[0]}"${o[0]===cur?' checked':''}> ${o[1]}</label>`).join('');
   if(!n) $('keymsg').textContent='Daftar API key tidak bisa dimuat. Pastikan gemini-proxy versi terbaru sudah di-deploy. Anda masih bisa lanjut dengan mode Otomatis.';

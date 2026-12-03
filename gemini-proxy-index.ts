@@ -9,6 +9,7 @@
 //   OPENROUTER_API_KEY_1, OPENROUTER_API_KEY_2, ... _20  = satu secret per key (disarankan)
 //   OPENROUTER_API_KEYS  = (opsional) beberapa key dipisah koma
 //   OPENROUTER_API_KEY   = (opsional) satu key
+//   GEMINI_API_KEY_1.._20 = (opsional) key Gemini LANGSUNG dari Google AI Studio; dipakai model berawalan "gemini/" (mis. gemini/gemini-2.5-flash)
 //   OPENROUTER_REFERER   = (opsional) alamat situs Anda, untuk statistik di OpenRouter
 //   ALLOWED_ORIGINS      = (disarankan) alamat situs yang boleh memanggil, pisah koma
 //
@@ -25,10 +26,15 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 const BASE = (Deno.env.get("AI_BASE_URL") ?? "").trim().replace(/\/+$/, "");
 const fromEnv = (pref: string) => Array.from({ length: 20 }, (_, i) => Deno.env.get(`${pref}_${i + 1}`) ?? "");
 const numbered = [...fromEnv("RELAYROUTER_API_KEY"), ...fromEnv("OPENROUTER_API_KEY")];
-const API_KEYS = [...new Set(
-  [...numbered, ...`${Deno.env.get("RELAYROUTER_API_KEYS") ?? ""},${Deno.env.get("RELAYROUTER_API_KEY") ?? ""},${Deno.env.get("OPENROUTER_API_KEYS") ?? ""},${Deno.env.get("OPENROUTER_API_KEY") ?? ""}`.split(",")]
-    .map((k) => k.replace(/["'\s]/g, "")).filter(Boolean),
-)];
+const bersih = (arr: string[]) => [...new Set(arr.map((k) => k.replace(/["'\s]/g, "")).filter(Boolean))];
+const RELAY_KEYS = bersih([...numbered, ...`${Deno.env.get("RELAYROUTER_API_KEYS") ?? ""},${Deno.env.get("RELAYROUTER_API_KEY") ?? ""},${Deno.env.get("OPENROUTER_API_KEYS") ?? ""},${Deno.env.get("OPENROUTER_API_KEY") ?? ""}`.split(",")]);
+// Key Gemini LANGSUNG (Google AI Studio): GEMINI_API_KEY_1.._20, atau GEMINI_API_KEYS (pisah koma), atau GEMINI_API_KEY.
+// Dipakai hanya untuk model berawalan "gemini/", mis. gemini/gemini-2.5-flash.
+const GEMINI_KEYS = bersih([...fromEnv("GEMINI_API_KEY"), ...`${Deno.env.get("GEMINI_API_KEYS") ?? ""},${Deno.env.get("GEMINI_API_KEY") ?? ""}`.split(",")]);
+// Nomor API KEY = urutan gabungan: key RelayRouter/OpenRouter dulu (nomor lama tidak berubah), lalu key Gemini.
+const API_KEYS = [...RELAY_KEYS, ...GEMINI_KEYS];
+const PROV: string[] = [...RELAY_KEYS.map(() => "relay"), ...GEMINI_KEYS.map(() => "gemini")];
+const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/";
 const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ?? "")
   .split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean);
 const REFERER = (Deno.env.get("OPENROUTER_REFERER") ?? "").trim();
@@ -57,9 +63,10 @@ const gagal = (msg: string, status: number, origin: string | null) => out({ erro
 // ---- rotasi key ----
 let giliran = 0;
 const istirahat = new Map<number, number>();
-function urutanKey() {
-  const n = API_KEYS.length, now = Date.now(), mulai = giliran++ % n;
-  const semua = Array.from({ length: n }, (_, i) => (mulai + i) % n);
+function urutanKey(prov: string) {
+  const idx = API_KEYS.map((_, i) => i).filter((i) => PROV[i] === prov);
+  const n = idx.length, now = Date.now(), mulai = n ? giliran++ % n : 0;
+  const semua = Array.from({ length: n }, (_, i) => idx[(mulai + i) % n]);
   return [...semua.filter((i) => (istirahat.get(i) ?? 0) <= now), ...semua.filter((i) => (istirahat.get(i) ?? 0) > now)];
 }
 // kegagalan milik key: 401 (key salah), 402 (saldo/kredit habis), 403, 429 (batas laju)
@@ -196,12 +203,83 @@ function kebanyakan(ip: string) {
   return arr.length > LIMIT_PER_MENIT;
 }
 
+// ---- Gemini LANGSUNG (generativelanguage.googleapis.com): bentuk permintaan/respons sudah sama dengan yang dikirim browser ----
+const keGagalKey = (s: number, teks: string) => gagalKarenaKey(s) || (s === 400 && /api key not valid|API_KEY_INVALID/i.test(teks));
+async function lewatGemini(
+  body: { generationConfig?: Record<string, unknown>; contents?: unknown }, model: string, slot: number, stream: boolean,
+  t0: number, origin: string | null, ujiAdmin: boolean,
+): Promise<Response> {
+  const gc = (body.generationConfig ?? {}) as Record<string, unknown>;
+  const mot = Number(gc.maxOutputTokens), temp = Number(gc.temperature);
+  const gen: Record<string, unknown> = { maxOutputTokens: Number.isFinite(mot) && mot > 0 ? Math.min(mot, MAX_OUTPUT_TOKENS) : MAX_OUTPUT_TOKENS };
+  if (gc.temperature !== undefined && Number.isFinite(temp)) gen.temperature = Math.min(Math.max(temp, 0), 2);
+  const think = gc.thinkingConfig as Record<string, unknown> | undefined;
+  const url = `${GEMINI_URL}${encodeURIComponent(model)}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`;
+  const alasan: string[] = [];
+  let terakhir: { status: number; text: string } | null = null;
+  for (const i of (slot ? [slot - 1] : urutanKey("gemini"))) {
+    let pakaiThink = !!think && Object.keys(think).length > 0;
+    for (let coba = 0; coba < 2; coba++) {   // coba ke-2 hanya bila model menolak thinkingConfig
+      try {
+        const sisa = BATAS_TOTAL_MS - (Date.now() - t0);
+        if (!stream && sisa < 15_000) return gagal("Server AI terlalu lama menjawab.", 504, origin);
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEYS[i] },
+          body: JSON.stringify({ contents: body.contents, generationConfig: pakaiThink ? { ...gen, thinkingConfig: think } : gen }),
+          signal: stream ? undefined : AbortSignal.timeout(Math.max(10_000, Math.min(sisa, BATAS_TOTAL_MS))),
+        });
+        const hdr = { "x-provider": "gemini", "x-key-used": String(i + 1), ...corsFor(origin) };
+        if (res.ok && stream && res.body) {
+          return new Response(res.body, { status: 200, headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache, no-transform", ...hdr } });
+        }
+        const text = await res.text();
+        if (res.ok) {
+          let j: { candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> }; finishReason?: string }>; promptFeedback?: { blockReason?: string } } | null = null;
+          try { j = JSON.parse(text); } catch { /* bukan JSON */ }
+          const c = j?.candidates?.[0];
+          const t = (c?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? "").join("");
+          if (t) return new Response(JSON.stringify({ candidates: [{ content: { role: "model", parts: [{ text: t }] }, finishReason: c?.finishReason ?? "STOP" }] }),
+            { status: 200, headers: { "Content-Type": "application/json", "x-model-used": model, ...hdr } });
+          const blok = j?.promptFeedback?.blockReason;
+          terakhir = { status: 502, text: JSON.stringify({ error: { message: blok ? `Gemini menolak permintaan (${blok}).` : "Gemini tidak mengembalikan teks." } }) };
+          alasan.push(`key ${i + 1}: kosong`);
+          break;
+        }
+        console.log(JSON.stringify({ ev: "gemini_error", status: res.status, model, key: i + 1, msg: pesanDari(text) }));
+        if (res.status === 400 && pakaiThink && /thinking/i.test(text)) { pakaiThink = false; continue; }   // model tidak mendukung pengaturan berpikir
+        terakhir = { status: res.status, text };
+        alasan.push(`key ${i + 1}: ${res.status}`);
+        if (res.status === 429) istirahat.set(i, Date.now() + 60_000);
+        if (!keGagalKey(res.status, text)) return finalGemini(terakhir, alasan, slot, origin);   // 5xx / isi salah: ganti key tidak membantu
+        break;
+      } catch (e) {
+        const habis = (e as Error)?.name === "TimeoutError" || (e as Error)?.name === "AbortError";
+        terakhir = habis
+          ? { status: 504, text: JSON.stringify({ error: { message: "Server AI terlalu lama menjawab (potongan terlalu besar atau model sedang lambat)." } }) }
+          : { status: 502, text: JSON.stringify({ error: { message: "Tidak bisa terhubung ke Gemini." } }) };
+        alasan.push(`key ${i + 1}: ${habis ? "waktu habis" : "tidak terhubung"}`);
+        if (habis) return finalGemini(terakhir, alasan, slot, origin);
+        break;
+      }
+    }
+  }
+  return finalGemini(terakhir ?? { status: 502, text: "" }, alasan, slot, origin);
+}
+function finalGemini(t: { status: number; text: string }, alasan: string[], slot: number, origin: string | null) {
+  const pesan = pesanDari(t.text) || "Gemini gagal menjawab.";
+  const tambah = t.status === 429 ? " (kuota/batas laju key Gemini ini tercapai)" : "";
+  if (slot) return gagal(`API KEY ${slot} (Gemini) gagal (${t.status}). ${pesan}${tambah} Coba pilih API KEY lain.`, t.status, origin);
+  const n = PROV.filter((p) => p === "gemini").length;
+  return gagal(n > 1 ? `Semua ${n} key Gemini gagal (${alasan.join("; ")}). Terakhir: ${pesan}${tambah}` : pesan + tambah, t.status, origin);
+}
+
 Deno.serve(async (req: Request) => {
   const t0 = Date.now();
   const origin = req.headers.get("Origin");
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsFor(origin) });
   if (req.method !== "POST") return gagal("Method not allowed", 405, origin);
-  if (!API_KEYS.length) return gagal("Secret OPENROUTER_API_KEY_1 (dst) belum diset di Edge Functions.", 500, origin);
+  if (!API_KEYS.length) return gagal("Secret RELAYROUTER_API_KEY_1 / OPENROUTER_API_KEY_1 / GEMINI_API_KEY_1 (dst) belum diset di Edge Functions.", 500, origin);
   if (ALLOWED_ORIGINS.length && !(origin && ALLOWED_ORIGINS.includes(origin.replace(/\/+$/, "")))) return gagal("Asal permintaan tidak diizinkan.", 403, origin);
 
   const sesi = await sesiSah(req);
@@ -212,7 +290,7 @@ Deno.serve(async (req: Request) => {
   let body: { action?: unknown; keySlot?: unknown; model?: unknown; uji?: unknown; stream?: unknown; contents?: unknown; generationConfig?: Record<string, unknown> };
   try { body = JSON.parse(raw); } catch { return gagal("Isi permintaan bukan JSON.", 400, origin); }
 
-  if (body.action === "info") return out({ keys: API_KEYS.length, groq: 0 }, 200, origin);
+  if (body.action === "info") return out({ keys: API_KEYS.length, groq: 0, providers: PROV }, 200, origin);
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "anon";
   if (kebanyakan(ip)) return gagal("Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.", 429, origin);
@@ -232,9 +310,18 @@ Deno.serve(async (req: Request) => {
     if (!Number.isInteger(slot) || slot < 1 || slot > API_KEYS.length) return gagal(`API KEY ${String(body.keySlot).slice(0, 10)} tidak tersedia. Tersedia API KEY 1 sampai ${API_KEYS.length}.`, 400, origin);
   }
 
+  const stream = body.stream === true;
+  // Model berawalan "gemini/" -> Gemini langsung (key GEMINI_API_KEY_*); selain itu -> RelayRouter/OpenRouter
+  const langsungGemini = model.startsWith("gemini/");
+  const provMau = langsungGemini ? "gemini" : "relay";
+  if (!PROV.includes(provMau)) return gagal(langsungGemini
+    ? "Model Gemini dipilih, tetapi secret GEMINI_API_KEY_1 (dst) belum diset di Edge Functions."
+    : "Model ini memakai RelayRouter/OpenRouter, tetapi key-nya (RELAYROUTER_API_KEY_1 / OPENROUTER_API_KEY_1) belum diset.", 500, origin);
+  if (slot && PROV[slot - 1] !== provMau) return gagal(`API KEY ${slot} adalah key ${PROV[slot - 1] === "gemini" ? "Gemini" : "RelayRouter/OpenRouter"}, tidak cocok dengan model ${model.slice(0, 60)}. Pilih API KEY lain atau mode Otomatis.`, 400, origin);
+  if (langsungGemini) return await lewatGemini(body as { generationConfig?: Record<string, unknown>; contents?: unknown }, model.slice(7), slot, stream, t0, origin, ujiAdmin);
+
   const gc = (body.generationConfig ?? {}) as Record<string, unknown>;
   const mot = Number(gc.maxOutputTokens);
-  const stream = body.stream === true;
   const payload: Record<string, unknown> = {
     model, messages, stream,
     max_tokens: Number.isFinite(mot) && mot > 0 ? Math.min(mot, MAX_OUTPUT_TOKENS) : MAX_OUTPUT_TOKENS,
@@ -251,14 +338,14 @@ Deno.serve(async (req: Request) => {
   } else if (th?.thinkingLevel && ["low", "medium", "high"].includes(th.thinkingLevel)) payload.reasoning = { effort: th.thinkingLevel };
   else if (Number(th?.thinkingBudget) > 0) payload.reasoning = { max_tokens: Math.max(1024, Number(th!.thinkingBudget)) };
   // bila model utama sibuk/gagal, OpenRouter otomatis mencoba model lain yang diizinkan admin (flash dulu)
-  const alt = cfg.ids.filter((m) => m !== model).sort((a, b) => Number(/flash/.test(b)) - Number(/flash/.test(a))).slice(0, 2);
+  const alt = cfg.ids.filter((m) => m !== model && !m.startsWith("gemini/")).sort((a, b) => Number(/flash/.test(b)) - Number(/flash/.test(a))).slice(0, 2);
   if (!BASE && !ujiAdmin && alt.length) payload.models = [model, ...alt];
   if (stream) payload.stream_options = { include_usage: false };
   const bodyStr = JSON.stringify(payload);
 
   const alasan: string[] = [];
   let terakhir: { status: number; text: string } | null = null;
-  for (const i of (slot ? [slot - 1] : urutanKey())) {
+  for (const i of (slot ? [slot - 1] : urutanKey("relay"))) {
     try {
       const sisa = BATAS_TOTAL_MS - (Date.now() - t0);
       if (!stream && sisa < 15_000) { terakhir = { status: 504, text: JSON.stringify({ error: { message: "Server AI terlalu lama menjawab." } }) }; break; }
@@ -305,5 +392,5 @@ Deno.serve(async (req: Request) => {
   const pesan = pesanDari(terakhir!.text);
   const tambah = terakhir!.status === 402 ? " (saldo/kredit OpenRouter pada key ini habis)" : "";
   if (slot) return gagal(`API KEY ${slot} gagal (${terakhir!.status}). ${pesan}${tambah} Coba pilih API KEY lain.`, terakhir!.status, origin);
-  return gagal(API_KEYS.length > 1 ? `Semua ${API_KEYS.length} API key gagal (${alasan.join("; ")}). Terakhir: ${pesan}${tambah}` : pesan + tambah, terakhir!.status, origin);
+  return gagal(RELAY_KEYS.length > 1 ? `Semua ${RELAY_KEYS.length} API key gagal (${alasan.join("; ")}). Terakhir: ${pesan}${tambah}` : pesan + tambah, terakhir!.status, origin);
 });
