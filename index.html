@@ -342,7 +342,9 @@ button.ghost.on,#editbtn.on{background:var(--mark);border-color:var(--mark);colo
 
 @media screen{
   body.editing #doc,body.editing #lkpd,body.editing #asesmen,body.editing #lampiran,body.editing #atpdoc,body.editing #ppdoc{box-shadow:0 0 0 3px var(--mark)}
+body.editing #kkdoc{box-shadow:0 0 0 3px var(--mark)}
   #doc[contenteditable=false],#lkpd[contenteditable=false],#asesmen[contenteditable=false],#lampiran[contenteditable=false],#atpdoc[contenteditable=false],#ppdoc[contenteditable=false]{cursor:default}
+#kkdoc[contenteditable=false]{cursor:default}
 }
 .status{font-size:13px;color:var(--muted);min-height:20px;margin-bottom:12px;font-weight:500}
 .status.err{color:var(--danger)}
@@ -365,6 +367,7 @@ button.ghost.on,#editbtn.on{background:var(--mark);border-color:var(--mark);colo
 .sign .sp img{position:absolute;left:0;top:-20px;height:100px;width:auto;max-width:none;object-fit:contain;mix-blend-mode:multiply;z-index:3;pointer-events:none}
 .sign .nm{font-weight:700;text-decoration:underline}
 #doc .sign,#atpdoc .sign,#ppdoc .sign{break-inside:avoid;margin-top:48px}
+#kkdoc .sign{break-inside:avoid;margin-top:48px}
 
 /* Loader */
 .loader{
@@ -413,7 +416,8 @@ button.ghost.on,#editbtn.on{background:var(--mark);border-color:var(--mark);colo
 
 [hidden]{display:none!important}
 
-@media screen{#doc,#lkpd,#asesmen,#lampiran,#atpdoc,#ppdoc{max-width:var(--pw,210mm);margin-left:auto;margin-right:auto;padding:min(var(--mt,25.4mm),8vw) min(var(--mr,25.4mm),6vw) min(var(--mb,25.4mm),8vw) min(var(--ml,25.4mm),6vw)}}
+@media screen{#doc,#lkpd,#asesmen,#lampiran,#atpdoc,#ppdoc{max-width:var(--pw,210mm);margin-left:auto;margin-right:auto;padding:min(var(--mt,25.4mm),8vw) min(var(--mr,25.4mm),6vw) min(var(--mb,25.4mm),8vw) min(var(--ml,25.4mm),6vw)}
+#kkdoc{max-width:var(--pw,210mm);margin-left:auto;margin-right:auto;padding:min(var(--mt,25.4mm),8vw) min(var(--mr,25.4mm),6vw) min(var(--mb,25.4mm),8vw) min(var(--ml,25.4mm),6vw)}}
 
 /* ===== Dokumen Paper Preview ===== */
 #doc,#lkpd,#asesmen,#lampiran,/* ===== Dokumen Paper Preview ===== */
@@ -429,18 +433,49 @@ button.ghost.on,#editbtn.on{background:var(--mark);border-color:var(--mark);colo
   border-radius:8px;
   box-shadow:0 4px 6px -1px rgba(0,0,0,.05), 0 10px 15px -3px rgba(0,0,0,.03);
 }
+#kkdoc{
+  background:var(--paper);
+  color:var(--paper-ink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.6;
+  outline:none;
+  border:1px solid var(--line);
+  border-top:6px solid #1e3a8a;
+  border-radius:8px;
+  box-shadow:0 4px 6px -1px rgba(0,0,0,.05), 0 10px 15px -3px rgba(0,0,0,.03);
+}
 #lkpd,#asesmen,#lampiran{margin-top:32px}
 #doc p,#doc li,#doc td,#lkpd p,#asesmen p,#lampiran p,#lkpd li,#asesmen li,#lampiran li,#lkpd td,#asesmen td,#lampiran td,#atpdoc p,#atpdoc li,#atpdoc td,#ppdoc p,#ppdoc li,#ppdoc td{text-align:justify}
+#kkdoc p,#kkdoc li,#kkdoc td{text-align:justify}
 #doc p,#lkpd p,#asesmen p,#lampiran p,#atpdoc p,#ppdoc p{margin:6px 0}
+#kkdoc p{margin:6px 0}
 #doc ul,#doc ol,#lkpd ul,#asesmen ul,#lampiran ul,#lkpd ol,#asesmen ol,#lampiran ol,#atpdoc ul,#atpdoc ol,#ppdoc ul,#ppdoc ol{margin:6px 0 6px 20px;padding:0}
+#kkdoc ul,#kkdoc ol{margin:6px 0 6px 20px;padding:0}
 #doc li>ul,#doc li>ol,#lkpd li>ul,#lkpd li>ol,#asesmen li>ul,#lampiran li>ul,#asesmen li>ol,#lampiran li>ol,#atpdoc li>ul,#atpdoc li>ol,#ppdoc li>ul,#ppdoc li>ol{margin:2px 0 2px 18px}
+#kkdoc li>ul,#kkdoc li>ol{margin:2px 0 2px 18px}
 #doc li>ul,#lkpd li>ul,#asesmen li>ul,#lampiran li>ul,#atpdoc li>ul,#ppdoc li>ul{list-style:circle}
+#kkdoc li>ul{list-style:circle}
 #doc li::marker,#lkpd li::marker,#asesmen li::marker,#lampiran li::marker,#atpdoc li::marker,#ppdoc li::marker{color:#1e3a8a;font-weight:600}
+#kkdoc li::marker{color:#1e3a8a;font-weight:600}
 #doc strong,#lkpd strong,#asesmen strong,#lampiran strong,#atpdoc strong,#ppdoc strong{color:#0f172a}
+#kkdoc strong{color:#0f172a}
 
 /* Judul Bagian Dokumen */
 #doc h2,#lkpd h2,#asesmen h2,#lampiran h2,/* Judul Bagian Dokumen */
 #atpdoc h2,#ppdoc h2{
+  font-size:15px;
+  font-weight:700;
+  color:#1e3a8a;
+  background:#f1f5f9;
+  border:0;
+  border-left:4px solid #1e3a8a;
+  border-radius:0 6px 6px 0;
+  padding:8px 14px;
+  margin:24px 0 12px;
+  break-after:avoid;
+}
+#kkdoc h2{
   font-size:15px;
   font-weight:700;
   color:#1e3a8a;
@@ -464,32 +499,60 @@ button.ghost.on,#editbtn.on{background:var(--mark);border-color:var(--mark);colo
   border-radius:0;
   break-after:avoid;
 }
+#kkdoc h3{
+  font-size:14px;
+  font-weight:700;
+  color:#0f172a;
+  background:none;
+  margin:18px 0 8px;
+  padding:2px 0 4px 10px;
+  border-left:3.5px solid #f59e0b;
+  border-bottom:1px solid #e2e8f0;
+  border-radius:0;
+  break-after:avoid;
+}
 
 /* Tabel Dokumen */
 #doc table,#lkpd table,#asesmen table,#lampiran table,/* Tabel Dokumen */
 #atpdoc table,#ppdoc table{border-collapse:collapse;width:100%;max-width:100%;margin:12px 0;font-size:13px;display:table}
+#kkdoc table{border-collapse:collapse;width:100%;max-width:100%;margin:12px 0;font-size:13px;display:table}
 #doc th,#doc td,#lkpd th,#lkpd td,#asesmen th,#lampiran th,#asesmen td,#lampiran td,#atpdoc th,#atpdoc td,#ppdoc th,#ppdoc td{overflow-wrap:break-word;word-break:normal;hyphens:manual}
+#kkdoc th,#kkdoc td{overflow-wrap:break-word;word-break:normal;hyphens:manual}
 /* tabel lebar (5+ kolom, mis. rubrik): font & padding lebih ringkas, kolom tidak lebih sempit dari kata terpanjang, rata kiri agar tidak renggang */
 #doc table.lebar,#lkpd table.lebar,#asesmen table.lebar,#lampiran table.lebar,rata kiri agar tidak renggang */
 #atpdoc table.lebar,rata kiri agar tidak renggang */
 #ppdoc table.lebar{font-size:12px}
 #doc table.lebar th,#doc table.lebar td,#lkpd table.lebar th,#lkpd table.lebar td,#asesmen table.lebar th,#lampiran table.lebar th,#asesmen table.lebar td,#lampiran table.lebar td,#atpdoc table.lebar th,#atpdoc table.lebar td,#ppdoc table.lebar th,#ppdoc table.lebar td{padding:6px 6px;text-align:left}
+#kkdoc table.lebar th,#kkdoc table.lebar td{padding:6px 6px;text-align:left}
 #doc table.lebar td:first-child,#lkpd table.lebar td:first-child,#asesmen table.lebar td:first-child,#lampiran table.lebar td:first-child,#atpdoc table.lebar td:first-child,#ppdoc table.lebar td:first-child{min-width:78px}
+#kkdoc table.lebar td:first-child{min-width:78px}
 #doc table.lebar th:last-child,#lkpd table.lebar th:last-child,#asesmen table.lebar th:last-child,#lampiran table.lebar th:last-child,#doc table.lebar td:last-child,#lkpd table.lebar td:last-child,#asesmen table.lebar td:last-child,#lampiran table.lebar td:last-child,#atpdoc table.lebar th:last-child,#atpdoc table.lebar td:last-child,#ppdoc table.lebar th:last-child,#ppdoc table.lebar td:last-child{min-width:70px}
+#kkdoc table.lebar th:last-child,#kkdoc table.lebar td:last-child{min-width:70px}
 #doc th,#doc td,#lkpd th,#asesmen th,#lampiran th,#lkpd td,#asesmen td,#lampiran td,#atpdoc th,#atpdoc td,#ppdoc th,#ppdoc td{border:1px solid #cbd5e1;padding:7px 10px;vertical-align:top;text-align:left}
+#kkdoc th,#kkdoc td{border:1px solid #cbd5e1;padding:7px 10px;vertical-align:top;text-align:left}
 #lkpd td,#lkpd li,#lkpd p{text-align:justify}   /* LKPD rata kiri-kanan (kop & identitas tetap) */
 #doc th,#lkpd th,#asesmen th,#lampiran th,/* LKPD rata kiri-kanan (kop & identitas tetap) */
 #atpdoc th,#ppdoc th{background:#1e3a8a;color:#fff;border-color:#1e3a8a;font-weight:600}
+#kkdoc th{background:#1e3a8a;color:#fff;border-color:#1e3a8a;font-weight:600}
 #doc tr:nth-child(even) td,#lkpd tr:nth-child(even) td,#asesmen tr:nth-child(even) td,#lampiran tr:nth-child(even) td,#atpdoc tr:nth-child(even) td,#ppdoc tr:nth-child(even) td{background:#f8fafc}
+#kkdoc tr:nth-child(even) td{background:#f8fafc}
 #doc td:first-child,#lkpd td:first-child,#asesmen td:first-child,#lampiran td:first-child,#atpdoc td:first-child,#ppdoc td:first-child{font-weight:600}
+#kkdoc td:first-child{font-weight:600}
 #lkpd td,#asesmen td,#lampiran td{height:32px}
 #doc table.gambar,#lkpd table.gambar,#asesmen table.gambar,#lampiran table.gambar,#atpdoc table.gambar,#ppdoc table.gambar{table-layout:fixed}
+#kkdoc table.gambar{table-layout:fixed}
 #doc table.gambar td,#lkpd table.gambar td,#asesmen table.gambar td,#lampiran table.gambar td,#atpdoc table.gambar td,#ppdoc table.gambar td{background:#fff!important}
+#kkdoc table.gambar td{background:#fff!important}
 #doc li.cb,#lkpd li.cb,#asesmen li.cb,#lampiran li.cb,#atpdoc li.cb,#ppdoc li.cb{list-style:none;margin-left:-4px}
+#kkdoc li.cb{list-style:none;margin-left:-4px}
 #doc li.cb::before,#lkpd li.cb::before,#asesmen li.cb::before,#lampiran li.cb::before,#atpdoc li.cb::before,#ppdoc li.cb::before{content:'\2610';color:#1e3a8a;margin-right:8px;font-size:1.05em}
+#kkdoc li.cb::before{content:'\2610';color:#1e3a8a;margin-right:8px;font-size:1.05em}
 #doc li.cb.on::before,#lkpd li.cb.on::before,#asesmen li.cb.on::before,#lampiran li.cb.on::before,#atpdoc li.cb.on::before,#ppdoc li.cb.on::before{content:'\2611'}
+#kkdoc li.cb.on::before{content:'\2611'}
 #doc table.draw td,#lkpd table.draw td,#asesmen table.draw td,#lampiran table.draw td,#atpdoc table.draw td,#ppdoc table.draw td{background:#fff!important}
+#kkdoc table.draw td{background:#fff!important}
 #doc table.draw,#lkpd table.draw,#asesmen table.draw,#lampiran table.draw,#atpdoc table.draw,#ppdoc table.draw{table-layout:fixed}
+#kkdoc table.draw{table-layout:fixed}
 
 /* ===== Aksara Jawa, tulisan Arab, rumus ===== */
 #doc,#lkpd,#asesmen,#lampiran,rumus ===== */
@@ -502,9 +565,13 @@ button.ghost.on,#editbtn.on{background:var(--mark);border-color:var(--mark);colo
 /* ===== Tabel Pengalaman Belajar: Tahap | Kegiatan | Waktu (hemat spasi) ===== */
 #doc table.pengalaman,#lkpd table.pengalaman,/* ===== Tabel Pengalaman Belajar: Tahap | Kegiatan | Waktu (hemat spasi) ===== */
 #atpdoc table.pengalaman,#ppdoc table.pengalaman{table-layout:fixed}
+#kkdoc table.pengalaman{table-layout:fixed}
 #doc table.pengalaman th,#doc table.pengalaman td,#atpdoc table.pengalaman th,#atpdoc table.pengalaman td,#ppdoc table.pengalaman th,#ppdoc table.pengalaman td{padding:4px 8px;line-height:1.4}
+#kkdoc table.pengalaman th,#kkdoc table.pengalaman td{padding:4px 8px;line-height:1.4}
 #doc table.pengalaman td:last-child,#atpdoc table.pengalaman td:last-child,#ppdoc table.pengalaman td:last-child{text-align:center}
+#kkdoc table.pengalaman td:last-child{text-align:center}
 #doc table.pengalaman .prinsip,#atpdoc table.pengalaman .prinsip,#ppdoc table.pengalaman .prinsip{margin-top:3px;padding-top:3px;border-top:1px dashed #94a3b8;color:#1e3a8a;line-height:1.4}
+#kkdoc table.pengalaman .prinsip{margin-top:3px;padding-top:3px;border-top:1px dashed #94a3b8;color:#1e3a8a;line-height:1.4}
 
 .pb{height:0;border:0;margin:0;padding:0;break-before:page;page-break-before:always}
 @media screen{
@@ -515,20 +582,29 @@ button.ghost.on,#editbtn.on{background:var(--mark);border-color:var(--mark);colo
 /* Kop Dokumen */
 #doc table.kop,#lkpd table.kop,#asesmen table.kop,#lampiran table.kop,/* Kop Dokumen */
 #atpdoc table.kop,#ppdoc table.kop{display:table;width:100%;margin:2px 0 0;border:0}
+#kkdoc table.kop{display:table;width:100%;margin:2px 0 0;border:0}
 #doc table.kop td,#lkpd table.kop td,#asesmen table.kop td,#lampiran table.kop td,#atpdoc table.kop td,#ppdoc table.kop td{border:0;background:none;padding:0 6px;height:auto;vertical-align:middle;text-align:center;font-weight:400}
+#kkdoc table.kop td{border:0;background:none;padding:0 6px;height:auto;vertical-align:middle;text-align:center;font-weight:400}
 #doc table.kop td.kl,#lkpd table.kop td.kl,#asesmen table.kop td.kl,#lampiran table.kop td.kl,#doc table.kop td.kr,#lkpd table.kop td.kr,#asesmen table.kop td.kr,#lampiran table.kop td.kr,#atpdoc table.kop td.kl,#atpdoc table.kop td.kr,#ppdoc table.kop td.kl,#ppdoc table.kop td.kr{width:110px}
+#kkdoc table.kop td.kl,#kkdoc table.kop td.kr{width:110px}
 #doc table.kop img,#lkpd table.kop img,#asesmen table.kop img,#lampiran table.kop img,#atpdoc table.kop img,#ppdoc table.kop img{display:block;margin:0 auto;max-width:100%;height:auto}
+#kkdoc table.kop img{display:block;margin:0 auto;max-width:100%;height:auto}
 .kop .sch{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1e3a8a;text-align:center}
 #doc .kop h1,#lkpd .kop h1,#asesmen .kop h1,#lampiran .kop h1,#atpdoc .kop h1,#ppdoc .kop h1{font-size:18px;line-height:1.3;font-weight:800;letter-spacing:.02em;color:#0f172a;text-align:center;background:none;padding:0;margin:4px 0 2px;border:0}
+#kkdoc .kop h1{font-size:18px;line-height:1.3;font-weight:800;letter-spacing:.02em;color:#0f172a;text-align:center;background:none;padding:0;margin:4px 0 2px;border:0}
 .kop .sub{font-size:11.5px;color:#475569;text-align:center}
 hr.kop-rule{border:0;height:2px;margin:10px 0 16px;border-top:3px solid #1e3a8a;border-bottom:1px solid #f59e0b;background:none}
 
 /* Identitas Dokumen */
 #doc table.idt,#lkpd table.idt,#asesmen table.idt,#lampiran table.idt,/* Identitas Dokumen */
 #atpdoc table.idt,#ppdoc table.idt{display:table;width:85%;margin:8px auto 20px}
+#kkdoc table.idt{display:table;width:85%;margin:8px auto 20px}
 #doc table.idt th,#doc table.idt td,#lkpd table.idt th,#asesmen table.idt th,#lampiran table.idt th,#lkpd table.idt td,#asesmen table.idt td,#lampiran table.idt td,#atpdoc table.idt th,#atpdoc table.idt td,#ppdoc table.idt th,#ppdoc table.idt td{text-align:left;vertical-align:middle;padding:6px 12px}
+#kkdoc table.idt th,#kkdoc table.idt td{text-align:left;vertical-align:middle;padding:6px 12px}
 #doc table.idt td:first-child,#lkpd table.idt td:first-child,#asesmen table.idt td:first-child,#lampiran table.idt td:first-child,#atpdoc table.idt td:first-child,#ppdoc table.idt td:first-child{width:36%;background:#f1f5f9;color:#0f172a;font-weight:600}
+#kkdoc table.idt td:first-child{width:36%;background:#f1f5f9;color:#0f172a;font-weight:600}
 #doc table.idt td:not(:first-child),#lkpd table.idt td:not(:first-child),#asesmen table.idt td:not(:first-child),#lampiran table.idt td:not(:first-child),#atpdoc table.idt td:not(:first-child),#ppdoc table.idt td:not(:first-child){background:#fff}
+#kkdoc table.idt td:not(:first-child){background:#fff}
 
 @keyframes sp{to{transform:rotate(360deg)}}
 @keyframes bar{from{margin-left:-35%}to{margin-left:100%}}
@@ -540,36 +616,50 @@ hr.kop-rule{border:0;height:2px;margin:10px 0 16px;border-top:3px solid #1e3a8a;
   main,main.view-saved,.view-saved{display:block;padding:0!important;margin:0!important}
   .panel{border:0;padding:0;box-shadow:none}
   #doc,#lkpd,#asesmen,#lampiran,#atpdoc,#ppdoc{border:0;padding:0;box-shadow:none;margin-top:0}
+#kkdoc{border:0;padding:0;box-shadow:none;margin-top:0}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   /* rumus panjang (.mt = nowrap) melebihi lebar kertas -> Chrome mengecilkan SELURUH halaman (font jadi ~8pt). Izinkan turun baris saat cetak. */
   .mt{white-space:normal!important;overflow-wrap:anywhere}
   #doc,#lkpd,#asesmen,#lampiran,#atpdoc,#ppdoc{overflow-wrap:break-word}
+#kkdoc{overflow-wrap:break-word}
   #doc img,#lkpd img,#asesmen img,#lampiran img,#atpdoc img,#ppdoc img{max-width:100%}
+#kkdoc img{max-width:100%}
   /* cegah Chrome menyusutkan halaman: apa pun yang melebar tidak boleh memperbesar lebar cetak */
   #doc,#lkpd,#asesmen,#lampiran,/* cegah Chrome menyusutkan halaman: apa pun yang melebar tidak boleh memperbesar lebar cetak */
   #atpdoc,#ppdoc{overflow-x:clip}
+#kkdoc{overflow-x:clip}
   #doc table,#lkpd table,#asesmen table,#lampiran table,#atpdoc table,#ppdoc table{max-width:100%}
+#kkdoc table{max-width:100%}
   /* ukuran font cetak dalam pt (sama dengan ekspor Word) agar terbaca jelas di PDF */
   #doc,#lkpd,#asesmen,#lampiran,/* ukuran font cetak dalam pt (sama dengan ekspor Word) agar terbaca jelas di PDF */
   #atpdoc,#ppdoc{font-size:11pt!important;line-height:1.5}
+#kkdoc{font-size:11pt!important;line-height:1.5}
   #doc table,#lkpd table,#asesmen table,#lampiran table,#atpdoc table,#ppdoc table{font-size:10.5pt!important}
+#kkdoc table{font-size:10.5pt!important}
   #doc table.lebar,#lkpd table.lebar,#asesmen table.lebar,#lampiran table.lebar,#atpdoc table.lebar,#ppdoc table.lebar{font-size:10pt!important}
+#kkdoc table.lebar{font-size:10pt!important}
   #doc h2,#lkpd h2,#asesmen h2,#lampiran h2,#atpdoc h2,#ppdoc h2{font-size:12.5pt!important}
+#kkdoc h2{font-size:12.5pt!important}
   #doc h3,#lkpd h3,#asesmen h3,#lampiran h3,#atpdoc h3,#ppdoc h3{font-size:11.5pt!important}
+#kkdoc h3{font-size:11.5pt!important}
   #doc .kop h1,#lkpd .kop h1,#asesmen .kop h1,#lampiran .kop h1,#atpdoc .kop h1,#ppdoc .kop h1{font-size:16pt!important}
+#kkdoc .kop h1{font-size:16pt!important}
   .kop .sch{font-size:10pt!important}
   .kop .sub{font-size:9.5pt!important}
   tr{break-inside:avoid}
   .pb{margin:0;border:0}
   table.kop,hr.kop-rule{break-after:avoid}
   body[data-p="lkpd"] #doc,body[data-p="lkpd"] #atpdoc,body[data-p="lkpd"] #ppdoc{display:none!important}
+body[data-p="lkpd"] #kkdoc{display:none!important}
   body[data-p="doc"] #lkpd{display:none!important}
   body[data-p="both"] #lkpd{break-before:page;margin-top:0}
   body[data-p="lkpd"] #asesmen,body[data-p="doc"] #asesmen,body[data-p="both"] #asesmen{display:none!important}
   body[data-p="ases"] #doc,body[data-p="ases"] #lkpd,body[data-p="ases"] #atpdoc,body[data-p="ases"] #ppdoc{display:none!important}
+body[data-p="ases"] #kkdoc{display:none!important}
   body[data-p="all"] #lkpd,body[data-p="all"] #asesmen,body[data-p="all"] #lampiran{break-before:page;margin-top:0}
   body[data-p="lkpd"] #lampiran,body[data-p="doc"] #lampiran,body[data-p="both"] #lampiran,body[data-p="ases"] #lampiran{display:none!important}
   body[data-p="lamp"] #doc,body[data-p="lamp"] #lkpd,body[data-p="lamp"] #asesmen,body[data-p="lamp"] #atpdoc,body[data-p="lamp"] #ppdoc{display:none!important}
+body[data-p="lamp"] #kkdoc{display:none!important}
 }
 
 button.sm{padding:4px 10px;font-size:12px;margin-top:6px}
@@ -626,7 +716,9 @@ main[hidden],.view-saved[hidden]{display:none!important}
 #outpanel.mode-saved #editgroup{order:1}#outpanel.mode-saved #g-db{order:2}#outpanel.mode-saved #g-savedprint{order:3}#outpanel.mode-saved #g-resusun{order:4}#outpanel.mode-saved #g-close{order:5}
 @media print{
   body[data-p="sel"] #doc,body[data-p="sel"] #lkpd,body[data-p="sel"] #asesmen,body[data-p="sel"] #lampiran,body[data-p="sel"] #atpdoc,body[data-p="sel"] #ppdoc{display:none!important}
+body[data-p="sel"] #kkdoc{display:none!important}
   body[data-p="sel"][data-sel~="doc"] #doc,body[data-p="sel"][data-sel~="lkpd"] #lkpd,body[data-p="sel"][data-sel~="ases"] #asesmen,body[data-p="sel"][data-sel~="lamp"] #lampiran,body[data-p="sel"][data-sel~="doc"] #atpdoc,body[data-p="sel"][data-sel~="doc"] #ppdoc{display:block!important}
+body[data-p="sel"][data-sel~="doc"] #kkdoc{display:block!important}
   body[data-p="sel"] #lkpd,body[data-p="sel"] #asesmen,body[data-p="sel"] #lampiran{break-before:page;margin-top:0}
   body[data-p="sel"][data-first="lkpd"] #lkpd,body[data-p="sel"][data-first="ases"] #asesmen,body[data-p="sel"][data-first="lamp"] #lampiran{break-before:auto}
   .sv-top{display:none!important}
@@ -816,11 +908,17 @@ html:not([data-auth]) .app,html:not([data-auth]) header{display:none!important}
   #atpsteps .tbtns button,#atpsteps button{flex:1 1 100%}
   /* dokumen: hemat ruang, tabel bisa digeser ke samping */
   #doc,#lkpd,#asesmen,#lampiran,#atpdoc,#ppdoc{font-size:13px;padding-left:12px!important;padding-right:12px!important}
+#kkdoc{font-size:13px;padding-left:12px!important;padding-right:12px!important}
   #doc table:not(.kop):not(.idt),#lkpd table:not(.kop):not(.idt),#asesmen table:not(.kop):not(.idt),#lampiran table:not(.kop):not(.idt),#atpdoc table:not(.kop):not(.idt){display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+#kkdoc table:not(.kop):not(.idt){display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
   #doc table:not(.kop):not(.idt) th,#doc table:not(.kop):not(.idt) td,#lkpd table:not(.kop):not(.idt) th,#lkpd table:not(.kop):not(.idt) td,#asesmen table:not(.kop):not(.idt) th,#asesmen table:not(.kop):not(.idt) td,#lampiran table:not(.kop):not(.idt) th,#lampiran table:not(.kop):not(.idt) td,#atpdoc table:not(.kop):not(.idt) th,#atpdoc table:not(.kop):not(.idt) td{min-width:84px}
+#kkdoc table:not(.kop):not(.idt) th,#kkdoc table:not(.kop):not(.idt) td{min-width:84px}
   #doc table.idt,#lkpd table.idt,#asesmen table.idt,#lampiran table.idt,#atpdoc table.idt,#ppdoc table.idt{width:100%}
+#kkdoc table.idt{width:100%}
   #doc table.kop td.kl,#doc table.kop td.kr,#lkpd table.kop td.kl,#lkpd table.kop td.kr,#asesmen table.kop td.kl,#asesmen table.kop td.kr,#lampiran table.kop td.kl,#lampiran table.kop td.kr,#atpdoc table.kop td.kl,#atpdoc table.kop td.kr,#ppdoc table.kop td.kl,#ppdoc table.kop td.kr{width:56px}
+#kkdoc table.kop td.kl,#kkdoc table.kop td.kr{width:56px}
   #doc .kop h1,#lkpd .kop h1,#asesmen .kop h1,#lampiran .kop h1,#atpdoc .kop h1,#ppdoc .kop h1{font-size:14px}
+#kkdoc .kop h1{font-size:14px}
   #ppdoc .pp-sec{-webkit-overflow-scrolling:touch}
   /* panel pop-up & admin */
   .adm{padding:0;align-items:stretch}
@@ -851,6 +949,9 @@ html:not([data-auth]) .app,html:not([data-auth]) header{display:none!important}
 #view-soal table{width:100%;border-collapse:collapse;margin-top:6px}
 #view-soal td,#view-soal th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:13.5px}
 @media print{#view-soal .sq-noprint{display:none!important}}
+
+#kkdoc .kk-miss td{background:#fff7ed!important}
+@media print{#view-kktp .kk-miss{display:none}}
 </style>
 </head>
 <body>
@@ -935,7 +1036,7 @@ else{var __s=JSON.parse(localStorage.getItem('rpm_auth')||'null');if(__s&&__s.re
     </div>
     <div>
       <h1>Penyusun <span>RPM</span></h1>
-      <p>Penyusun RPM, LKPD, Asesmen, dan ATP (Alur Tujuan Pembelajaran) Kurikulum Merdeka &amp; 8 Dimensi Profil Lulusan.</p>
+      <p>Penyusun RPM, LKPD, Asesmen, ATP (Alur Tujuan Pembelajaran), dan KKTP Kurikulum Merdeka &amp; 8 Dimensi Profil Lulusan.</p>
     </div>
   </div>
   <div class="hdr-right">
@@ -959,13 +1060,17 @@ else{var __s=JSON.parse(localStorage.getItem('rpm_auth')||'null');if(__s&&__s.re
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/><path d="M9 14h6"/><path d="M9 4v5"/></svg>
     <span class="lbl">ATP Tersimpan</span>
   </button>
+  <button type="button" class="sb-link" id="nav-kktp" data-view="kktp" title="Buat KKTP">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="m3.5 6 1.5 1.5L7.5 5"/><path d="m3.5 12 1.5 1.5L7.5 11"/><path d="m3.5 18 1.5 1.5L7.5 17"/></svg>
+    <span class="lbl"><i class="sn">2</i>Buat KKTP</span>
+  </button>
   <button type="button" class="sb-link" id="nav-prota" data-view="prota" title="Prota &amp; Prosem">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4z"/><path d="M4 10h16"/><path d="M9 3v4"/><path d="M15 3v4"/><path d="M8 14h2"/><path d="M14 14h2"/></svg>
-    <span class="lbl"><i class="sn">2</i>Prota &amp; Prosem</span>
+    <span class="lbl"><i class="sn">3</i>Prota &amp; Prosem</span>
   </button>
   <button type="button" class="sb-link" id="nav-make" data-view="make" title="Buat RPP">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-    <span class="lbl"><i class="sn">3</i>Buat RPP</span>
+    <span class="lbl"><i class="sn">4</i>Buat RPP</span>
   </button>
   <button type="button" class="sb-link sb-sub" id="nav-saved" data-view="saved" title="RPP Tersimpan">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" /><path d="M4 9h16"/><path d="M9 14h6"/></svg>
@@ -1555,6 +1660,74 @@ else{var __s=JSON.parse(localStorage.getItem('rpm_auth')||'null');if(__s&&__s.re
   <article id="ppdoc" contenteditable="false" hidden></article>
 </section>
 </main>
+
+<main id="view-kktp" hidden>
+<form class="panel" id="kkf" autocomplete="off">
+  <fieldset>
+    <legend>Sumber ATP</legend>
+    <label for="kk_guru" style="margin-top:0">Nama guru</label>
+    <select id="kk_guru"><option value="">Memuat daftar guru…</option></select>
+    <label for="kk_atp">ATP yang dipakai</label>
+    <select id="kk_atp"><option value="">— Pilih guru dulu —</option></select>
+    <p class="hint" id="kk_info">KKTP disusun untuk setiap tujuan pembelajaran dari ATP yang sudah disimpan (menu Buat ATP). Kriterianya ditulis AI, jadi memakai kuota API key.</p>
+  </fieldset>
+  <fieldset>
+    <legend>Bentuk KKTP</legend>
+    <label class="inline" style="margin-top:0"><input type="radio" name="kk_bentuk" value="rubrik" checked> Rubrik (empat level kriteria)</label>
+    <label class="inline"><input type="radio" name="kk_bentuk" value="interval"> Interval nilai</label>
+    <label class="inline"><input type="radio" name="kk_bentuk" value="deskripsi"> Deskripsi kriteria (tercapai / belum tercapai)</label>
+    <p class="hint" id="kk_bhint"></p>
+    <div id="kk_lvbox">
+      <label style="margin-top:8px">Batas bawah nilai level (skala 0–100)</label>
+      <div class="row">
+        <div><label for="kk_l2">Cukup mulai</label><input id="kk_l2" type="number" min="2" max="99" value="56"></div>
+        <div><label for="kk_l3">Baik mulai</label><input id="kk_l3" type="number" min="3" max="99" value="75"></div>
+        <div><label for="kk_l4">Sangat Baik mulai</label><input id="kk_l4" type="number" min="4" max="100" value="90"></div>
+      </div>
+      <p class="hint">Perlu Bimbingan = 0 sampai sebelum batas Cukup. Level Baik adalah batas ketercapaian TP (bawaan: nilai 75 ke atas). Ubah sesuai ketentuan sekolah.</p>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Model AI</legend>
+    <label for="kk_model" style="margin-top:0">Model</label>
+    <select id="kk_model"></select>
+    <p class="hint">Sama dengan menu lain. API key dipilih saat menekan Susun KKTP.</p>
+    <label for="kk_catatan">Catatan tambahan (opsional)</label>
+    <textarea id="kk_catatan" rows="3" placeholder="mis. gunakan istilah penilaian sekolah, tekankan unjuk kerja lisan, kriteria singkat saja"></textarea>
+  </fieldset>
+  <button type="submit" class="gen" id="kkgen" disabled>Susun KKTP</button>
+  <fieldset style="margin-top:14px">
+    <legend>KKTP tersimpan</legend>
+    <div class="hist" style="margin:0;border:0;padding:0;background:none"><div id="kk_saved"><p class="hint">Pilih nama guru untuk melihat yang pernah disimpan.</p></div></div>
+  </fieldset>
+</form>
+
+<section class="panel" id="kkout" aria-live="polite">
+  <div class="toolbar">
+    <div class="tgroup">
+      <span class="tlabel">Ekspor</span>
+      <div class="tbtns">
+        <button type="button" class="ghost" id="kkcopy" disabled>Salin</button>
+        <button type="button" class="ghost" id="kk_page" title="Ukuran kertas, orientasi, dan margin">Atur kertas &amp; margin</button>
+        <button type="button" class="ghost" id="kkword" disabled>Ke Word</button>
+        <button type="button" class="ghost" id="kkprint" disabled>Cetak / PDF</button>
+        <button type="button" class="ghost" id="kkregen" disabled>Susun ulang</button>
+      </div>
+    </div>
+    <div class="tgroup">
+      <span class="tlabel">Simpan</span>
+      <div class="tbtns"><button type="button" id="kksave" disabled>Simpan ke database</button></div>
+    </div>
+    <div class="tgroup">
+      <span class="tlabel">Sunting dokumen</span>
+      <div class="tbtns"><button type="button" class="ghost" id="kkedit" disabled>Edit</button><button type="button" class="ghost" id="kkclear" disabled>Kosongkan</button></div>
+    </div>
+  </div>
+  <div class="status" id="kkstatus"></div>
+  <div id="kkempty" class="empty"><strong>KKTP Anda akan muncul di sini</strong>Pilih guru dan ATP di sebelah kiri, tentukan bentuk KKTP, lalu pilih Susun KKTP.</div>
+  <article id="kkdoc" contenteditable="false" hidden></article>
+</section>
+</main>
 </div>
 </div>
 
@@ -1723,7 +1896,7 @@ function modelDipakai(){
 function fillModelSelects(){
   const aktif=MODELCFG.models.filter(m=>m.aktif);
   let pref=''; try{ pref=localStorage.getItem('rpm_model')||''; }catch(e){}
-  ['model','atp_model','sq_model'].forEach(id=>{
+  ['model','atp_model','kk_model','sq_model'].forEach(id=>{
     const el=$(id); if(!el) return;
     const cur=(el.value||'').trim().toLowerCase();
     el.innerHTML=aktif.map(m=>`<option value="${esc(m.id)}">${esc(modelNama(m))}${m.id===MODELCFG.default?' (default)':''}</option>`).join('');
@@ -1732,7 +1905,7 @@ function fillModelSelects(){
 }
 /* setelah memulihkan draf/riwayat yang menyimpan model lama: kembalikan ke default bila modelnya sudah tidak ada */
 function fixModelSel(){
-  ['model','atp_model','sq_model'].forEach(id=>{ const el=$(id); if(el&&!el.value) el.value=MODELCFG.default; });
+  ['model','atp_model','kk_model','sq_model'].forEach(id=>{ const el=$(id); if(el&&!el.value) el.value=MODELCFG.default; });
 }
 async function loadModelAI(){
   try{
@@ -1932,7 +2105,7 @@ $('editbtn').addEventListener('click',()=>{
 
 /* ================= GAMBAR di mode edit: sisipkan, geser bebas, ubah ukuran ================= */
 var EDITABLES=['doc','lkpd','asesmen','lampiran','atpdoc','ppdoc'];
-function anyEditing(){ return editing||!!window.ATPEDIT||!!window.PPEDIT; }
+function anyEditing(){ return editing||!!window.ATPEDIT||!!window.PPEDIT||!!window.KKEDIT; }
 function dirtyFor(ed){ if(!ed) return; if(ed.id==='atpdoc') $('atpsave').textContent='Simpan perubahan'; else if(ed.id==='ppdoc') $('ppsave').textContent='Simpan perubahan'; else setDirty(true); }
 var lastRange=null, lastEd=null, selImg=null, imgDrag=null;
 function edOf(n){ const el=n&&(n.nodeType===1?n:n.parentElement); return (el&&el.closest)?EDITABLES.map($).find(e=>e.contains(el))||null:null; }
@@ -2266,7 +2439,7 @@ function wordPage(){
 const PAGE_DEF_BUILTIN={paper:'210,297',orient:'p',mpre:'25.4,25.4,25.4,25.4',mt:'25.4',mr:'25.4',mb:'25.4',ml:'25.4'};
 let PAGE_DEF=Object.assign({},PAGE_DEF_BUILTIN), PAGE_KEYNOW=null, PAGE_LOADING=false;
 const PAGE_MEM={}, PAGE_NEG=new Set(), PAGE_TMR={};
-const pageStable=k=>/^(rpm|atp|pp):h[\w-]+$/.test(k||'');
+const pageStable=k=>/^(rpm|atp|pp|kk):h[\w-]+$/.test(k||'');
 function pageRead(){ const o={}; PAGE_IDS.forEach(id=>{ o[id]=$(id).value; }); return o; }
 function pageWrite(o){
   PAGE_IDS.forEach(id=>{
@@ -2280,6 +2453,7 @@ function pageKey(){
     const vis=n=>{ const e=$('view-'+n); return !!e&&!e.hidden; };
     if(vis('atp')||vis('atpsaved')) return window.atpPageKey?window.atpPageKey():'atp:baru';
     if(vis('prota')) return window.ppPageKey?window.ppPageKey():'pp:baru';
+    if(vis('kktp')) return window.kkPageKey?window.kkPageKey():'kk:baru';
     return 'rpm:'+(curId?'h'+curId:(PROJ||'baru'));
   }catch(e){ return 'rpm:baru'; }
 }
@@ -2348,7 +2522,7 @@ function signHTML(){
 }
 function applySigs(){
   /* tanda tangan yang baru diunggah/dimuat langsung terpasang di dokumen yang sudah jadi (RPM, ATP, Prota & Prosem) */
-  document.querySelectorAll('#doc .sign, #atpdoc .sign, #ppdoc .sign').forEach(b=>{
+  document.querySelectorAll('#doc .sign, #atpdoc .sign, #ppdoc .sign, #kkdoc .sign').forEach(b=>{
     b.querySelectorAll('.sp').forEach((el,i)=>{ el.innerHTML=sigTag(i); });
   });
   const pv=$('a_ksprev'); if(pv) pv.innerHTML=sigImg[0]?`<img src="${sigImg[0]}" alt="Tanda tangan kepala sekolah" style="height:68px;max-width:100%;object-fit:contain;background:#fff;border:1px solid #ccc;border-radius:6px;padding:4px">`:'<span class="hint">Belum ada tanda tangan kepala sekolah.</span>';
@@ -2743,7 +2917,7 @@ function ensureThead(root){
 }
 (function(){
   let tm=null; const run=()=>{ clearTimeout(tm); tm=setTimeout(()=>{ try{ ensureThead(document); }catch(e){} },300); };
-  ['doc','lkpd','asesmen','lampiran','atpdoc','ppdoc'].forEach(id=>{ const e=document.getElementById(id); if(e) new MutationObserver(run).observe(e,{childList:true,subtree:true}); });
+  ['doc','lkpd','asesmen','lampiran','atpdoc','ppdoc','kkdoc'].forEach(id=>{ const e=document.getElementById(id); if(e) new MutationObserver(run).observe(e,{childList:true,subtree:true}); });
 })();
 /* logo tidak ikut disimpan ke database (diisi ulang saat dibuka) */
 function stripLogos(el){ const c=el.cloneNode(true); c.querySelectorAll('img[data-logo]').forEach(i=>i.removeAttribute('src')); c.querySelectorAll('img.img-sel').forEach(i=>i.classList.remove('img-sel')); c.querySelectorAll('img.usr-img').forEach(i=>{ i.style.opacity=''; }); return c; }
@@ -3663,6 +3837,7 @@ function showList(){
 }
 const WF=[
   {k:'atp',views:['atp','atpsaved'],t:'Buat ATP',d:'Susun alur tujuan pembelajaran, lalu simpan'},
+  {k:'kktp',views:['kktp'],t:'Buat KKTP',d:'Kriteria ketercapaian tiap TP dari ATP tersimpan'},
   {k:'prota',views:['prota'],t:'Prota & Prosem',d:'Pilih ATP tersimpan, sebaran JP per minggu'},
   {k:'make',views:['make','saved'],t:'Buat RPP',d:'Ambil unit dari ATP: RPM, LKPD, Asesmen, Lampiran'}];
 function wfRender(v){
@@ -3675,11 +3850,12 @@ function wfRender(v){
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-wf]'); if(b) showView(b.dataset.wf); });
 function showView(v){
   wfRender(v);
-  ['make','saved','atp','atpsaved','prota','soal'].forEach(n=>{ const m=$('view-'+n), b=$('nav-'+n); if(m) m.hidden=n!==v; if(b) b.setAttribute('aria-current',n===v?'page':'false'); });
+  ['make','saved','atp','atpsaved','kktp','prota','soal'].forEach(n=>{ const m=$('view-'+n), b=$('nav-'+n); if(m) m.hidden=n!==v; if(b) b.setAttribute('aria-current',n===v?'page':'false'); });
   if(v==='saved') showList();
   else if(v==='make'){ mountPanel(false); $('savedviewer').hidden=true; }
   else if(v==='atp'&&window.atpEnter) window.atpEnter();
   else if(v==='atpsaved'&&window.atpList) window.atpList();
+  else if(v==='kktp'&&window.kkEnter) window.kkEnter();
   else if(v==='prota'&&window.protaEnter) window.protaEnter();
   else if(v==='soal'&&window.soalEnter) window.soalEnter();
   window.scrollTo({top:0});
@@ -5077,7 +5253,7 @@ function parseAtp(root,defSem,force){
         return;
       }
       if(!inC) return;
-      const iK=hdr.findIndex(h=>/kode/.test(h)), iT=hdr.findIndex(h=>/tujuan/.test(h));
+      const iK=hdr.findIndex(h=>/kode/.test(h)), iT=hdr.findIndex(h=>/tujuan/.test(h)), iE=hdr.findIndex(h=>/elemen/.test(h)), iA=hdr.findIndex(h=>/asesmen/.test(h));
       if(iT<0&&iJ<0) return;
       rows.slice(1).forEach(r=>{
         const c=[...r.cells].map(tx), all=c.join(' '); if(!all.trim()) return;
@@ -5085,7 +5261,7 @@ function parseAtp(root,defSem,force){
         if(/sumatif/i.test(all)){ items.push({kind:'sum',sem:sem,title:(iT>=0&&c[iT])||all,jp:jp}); return; }
         if(/^(total|jumlah)/i.test(c[0])) return;
         if(!cur){ cur={kind:'unit',sem:sem,title:'Unit',materi:'',tps:[],jp:0}; items.push(cur); }
-        cur.tps.push({kode:iK>=0?c[iK]:'',text:iT>=0?c[iT]:all}); cur.jp+=jp;
+        cur.tps.push({kode:iK>=0?c[iK]:'',text:iT>=0?c[iT]:all,elemen:iE>=0?(c[iE]||''):'',asesmen:iA>=0?(c[iA]||''):''}); cur.jp+=jp;
       });
     }
   });
@@ -5105,6 +5281,7 @@ function readAtp(row){
   return valid(it)?it.filter(i=>i.kind==='sum'||i.jp>0||i.tps.length):null;
 }
 const semJP=(items,s)=>items.filter(i=>i.sem===s).reduce((a,i)=>a+i.jp,0);
+window.atpRead=readAtp;   // dipakai menu Buat KKTP
 
 /* ---------- penyusunan dokumen ---------- */
 const semLabel=s=>s==='Ganjil'?'1 (Ganjil)':'2 (Genap)';
@@ -5424,6 +5601,382 @@ $('pp_saved').addEventListener('click',async e=>{
     st('Prota dan Prosem tersimpan dibuka. Tekan Edit untuk menyunting.');
   }catch(x){ st('Gagal: '+x.message,true); }
 });
+})();
+
+</script>
+<script>
+/* ===== MODUL KKTP (Kriteria Ketercapaian Tujuan Pembelajaran) – disusun dari ATP tersimpan.
+   Unit, kode, dan teks TP dibaca dari tabel ATP (tanpa AI); AI hanya menulis kriteria tiap TP, per kelompok kecil agar tidak terpotong. ===== */
+(function(){
+const E=s=>esc(String(s==null?'':s));
+const bersih=t=>String(t||'').replace(/[\\\/:*?"<>|]+/g,' ').replace(/\s+/g,'_').replace(/^_+|_+$/g,'');
+const val=id=>($(id).value||'').trim();
+const FMT={
+  rubrik:{short:'Rubrik empat level'},
+  interval:{short:'Interval nilai'},
+  deskripsi:{short:'Deskripsi kriteria'}
+};
+let KK={cur:null,res:{},sig:'',meta:null,id:null,tok:'t'+Date.now().toString(36),edit:false,busy:false};
+const kkPK=()=>KK.id?'kk:h'+KK.id:'kk:'+KK.tok; window.kkPageKey=kkPK;   // kunci pengaturan kertas proyek KKTP
+JOBNAME.kktp='KKTP';
+function kst(t,err){ const e=$('kkstatus'); e.textContent=t||''; e.className='status'+(err?' err':''); }
+const _ssKk=setStatus; setStatus=function(t,e){ _ssKk(t,e); if(KK.busy) kst(t,e); };
+const ACT=['kkcopy','kkword','kkprint','kksave','kkedit','kkregen'];
+
+const bentuk=()=>{ const r=document.querySelector('input[name="kk_bentuk"]:checked'); return r?r.value:'rubrik'; };
+/* batas bawah level 2, 3, 4 (skala 0–100); level 3 (Baik) = batas ketercapaian TP */
+function levels(){
+  const a=parseInt($('kk_l2').value), b=parseInt($('kk_l3').value), c=parseInt($('kk_l4').value);
+  if(!(a>=1&&a<b&&b<c&&c<=100)) return null;
+  return [{n:1,nama:'Perlu Bimbingan',lo:0,hi:a-1},{n:2,nama:'Cukup',lo:a,hi:b-1},{n:3,nama:'Baik',lo:b,hi:c-1},{n:4,nama:'Sangat Baik',lo:c,hi:100}];
+}
+const rng=l=>l.lo+'–'+l.hi;
+const semLabel=s=>s==='Genap'?'2 (Genap)':'1 (Ganjil)';
+
+/* ---------- daftar TP dari ATP ---------- */
+function flat(items){
+  const out=[]; let n=0;
+  (items||[]).forEach(u=>{ if(u.kind!=='unit') return; u.tps.forEach(tp=>{ out.push({n:++n,unit:u,tp:tp}); }); });
+  return out;
+}
+const kkSig=()=>JSON.stringify([KK.cur&&KK.cur.row.id,bentuk(),val('kk_l2'),val('kk_l3'),val('kk_l4'),val('kk_catatan')]);
+
+/* ---------- prompt & pembacaan hasil AI ---------- */
+function buildPrompt(batch){
+  const r=KK.cur.row, bt=bentuk(), L=levels(), catatan=val('kk_catatan');
+  const daftar=batch.map(x=>`ID ${x.n} | Semester ${x.unit.sem} | ${x.unit.title}${x.unit.materi?' ('+x.unit.materi+')':''} | Kode TP: ${x.tp.kode||'-'} | Elemen: ${x.tp.elemen||'-'} | Asesmen pada ATP: ${x.tp.asesmen||'-'}\n   TP: ${x.tp.text}`).join('\n');
+  let fmt, kunci;
+  if(bt==='rubrik'){
+    kunci='"l1":"…","l2":"…","l3":"…","l4":"…"';
+    fmt=`BENTUK KKTP: RUBRIK EMPAT LEVEL. Untuk setiap TP tulis deskripsi kriteria pada empat level:
+- l1 = ${L[0].nama} (nilai ${rng(L[0])}): peserta didik belum mampu menunjukkan capaian TP tanpa bantuan; sebutkan apa yang baru bisa/ belum bisa dilakukan.
+- l2 = ${L[1].nama} (nilai ${rng(L[1])}): sebagian capaian TP sudah ditunjukkan, masih ada bagian penting yang kurang atau keliru.
+- l3 = ${L[2].nama} (nilai ${rng(L[2])}): capaian TP ditunjukkan secara utuh dan tepat sesuai rumusan TP. Level ini adalah BATAS KETERCAPAIAN TP.
+- l4 = ${L[3].nama} (nilai ${rng(L[3])}): melampaui l3 (mandiri, lebih tepat, lebih kompleks, kreatif, atau mampu menjelaskan/mengembangkan).
+Tiap level 1–2 kalimat (maksimal 35 kata), naik bertahap, dan membedakan jelas dari level di sebelahnya.`;
+  }else if(bt==='interval'){
+    kunci='"bukti":"…","kriteria":"…","tindak":"…"';
+    fmt=`BENTUK KKTP: INTERVAL NILAI. Skala nilai 0–100; TP dinyatakan tercapai bila nilai paling rendah ${L[2].lo}. Interval nilai ditetapkan sekolah dan sama untuk semua TP, jadi JANGAN menulis interval. Untuk setiap TP tulis:
+- bukti = bukti belajar atau instrumen yang dinilai (mis. produk, unjuk kerja, tes tertulis, portofolio) beserta aspek yang diskor; maksimal 25 kata; selaraskan dengan kolom asesmen pada ATP bila ada.
+- kriteria = apa yang harus ditunjukkan peserta didik agar memperoleh nilai ${L[2].lo} ke atas: 2–3 aspek yang dapat diamati atau diukur; maksimal 40 kata.
+- tindak = tindak lanjut singkat: remedial bila nilai di bawah ${L[2].lo}, pengayaan bila nilai ${L[3].lo} ke atas; maksimal 30 kata.`;
+  }else{
+    kunci='"tercapai":["…","…"],"belum":["…","…"]';
+    fmt=`BENTUK KKTP: DESKRIPSI KRITERIA (tercapai / belum tercapai). Untuk setiap TP tulis:
+- tercapai = larik 2–4 kriteria yang SEMUANYA harus dipenuhi agar TP dinyatakan tercapai; satu kriteria satu kalimat pendek yang dapat diamati.
+- belum = larik 2–3 ciri peserta didik yang belum mencapai TP (kesulitan atau kesalahan yang umum), sebagai dasar pendampingan.`;
+  }
+  return `Anda adalah pakar asesmen Kurikulum Merdeka di Indonesia. Susun KKTP (Kriteria Ketercapaian Tujuan Pembelajaran) untuk setiap tujuan pembelajaran (TP) berikut, yang berasal dari Alur Tujuan Pembelajaran (ATP).
+
+DATA
+- Satuan pendidikan: ${$('sekolah').value}
+- Mata pelajaran: ${r.mata_pelajaran}
+- Fase / Kelas: ${r.fase}
+- Tahun pelajaran: ${r.tahun_ajaran}
+
+TP YANG DIKERJAKAN (${batch.length} TP)
+${daftar}
+
+${fmt}
+
+ATURAN
+1. Kriteria harus operasional, dapat diamati atau diukur, dan khusus untuk materi TP itu (sebut teks, produk, topik, atau keterampilan yang dinilai). Jangan memakai kalimat umum yang bisa dipakai untuk semua TP.
+2. Pertahankan kata kerja operasional TP dan jangan mengubah maknanya. Jangan menyalin rumusan TP mentah-mentah.
+3. Bahasa Indonesia baku dan ringkas. Istilah atau contoh dalam bahasa asing sesuai mata pelajaran (mis. bahasa Inggris) boleh tetap dalam bahasa aslinya.
+4. Kerjakan SEMUA ID di atas, urut, tanpa menambah atau melewatkan ID.
+5. Teks polos: tanpa Markdown, tanpa tanda ** atau tabel. Di dalam teks pakai tanda kutip tunggal, jangan kutip ganda.${catatan?'\n\nCATATAN DARI GURU (ikuti bila tidak bertentangan dengan aturan di atas):\n'+catatan:''}
+
+FORMAT KELUARAN: HANYA satu larik JSON yang valid (tanpa kalimat pembuka, penutup, atau pagar kode), satu objek per TP, berurutan menurut ID:
+[{"id":<ID>,${kunci}}]`;
+}
+function parseJ(t){
+  t=String(t).replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,'');
+  const a=t.indexOf('['), b=t.lastIndexOf(']');
+  if(a<0||b<a) throw new Error('Format hasil AI tidak valid.');
+  try{ return JSON.parse(t.slice(a,b+1)); }catch(x){ throw new Error('Hasil AI terpotong atau bukan JSON yang valid.'); }
+}
+const S=x=>String(x==null?'':x).replace(/\*\*|__/g,'').replace(/\s+/g,' ').trim();
+const A=x=>(Array.isArray(x)?x:(x?[x]:[])).map(S).filter(Boolean);
+function clean(o,bt){
+  o=o||{};
+  if(bt==='rubrik'){ const r={l1:S(o.l1),l2:S(o.l2),l3:S(o.l3),l4:S(o.l4)}; return (r.l1&&r.l2&&r.l3&&r.l4)?r:null; }
+  if(bt==='interval'){ const r={bukti:S(o.bukti),kriteria:S(o.kriteria),tindak:S(o.tindak)}; return (r.bukti&&r.kriteria&&r.tindak)?r:null; }
+  const r={tercapai:A(o.tercapai),belum:A(o.belum)}; return (r.tercapai.length&&r.belum.length)?r:null;
+}
+
+/* ---------- penyusunan dokumen ---------- */
+function identRows(r,bt){
+  const rows=[['Satuan Pendidikan',$('sekolah').value],['Mata Pelajaran',r.mata_pelajaran],['Fase / Kelas',r.fase],['Tahun Pelajaran',r.tahun_ajaran]];
+  if(r.semester&&!/satu tahun/i.test(r.semester)) rows.push(['Semester',r.semester]);
+  rows.push(['Bentuk KKTP',FMT[bt].short],['Penyusun',r.nama_guru]);
+  const it=rows.map(x=>`<div style="display:inline-block;box-sizing:border-box;width:49%;vertical-align:top;margin:2px 0;padding-left:9.8em;text-indent:-9.8em;text-align:left"><span style="display:inline-block;width:9em;text-indent:0">${E(x[0])}</span>: ${E(x[1]==null?'':x[1])}</div>`).join('');
+  return `<div class="ppid" style="margin:10px 0 18px;font-size:11pt;line-height:1.5;text-align:left">${it}</div>`;
+}
+function ketentuan(bt,L){
+  let h='<h2>A. Ketentuan Umum</h2>';
+  if(bt==='deskripsi'){
+    return h+'<p>KKTP disusun untuk setiap tujuan pembelajaran (TP) pada Alur Tujuan Pembelajaran (ATP) sebagai dasar menentukan ketercapaian TP. Peserta didik dinyatakan <b>mencapai TP</b> bila seluruh kriteria pada kolom Tercapai terpenuhi. Peserta didik yang belum memenuhinya diberi pendampingan, pembelajaran ulang, atau tugas penguatan sesuai ciri pada kolom Belum Tercapai, lalu dinilai kembali. Peserta didik yang sudah mencapai TP dapat diberi pengayaan.</p>';
+  }
+  const t=L[2].lo;
+  h+=`<p>KKTP disusun untuk setiap tujuan pembelajaran (TP) pada Alur Tujuan Pembelajaran (ATP) sebagai dasar menentukan ketercapaian TP. Penilaian memakai skala 0–100. Peserta didik dinyatakan <b>mencapai TP</b> bila nilainya paling rendah <b>${t}</b> (level ${E(L[2].nama)}).${bt==='rubrik'?' Level ditentukan dengan mencocokkan hasil kerja peserta didik terhadap deskripsi kriteria pada tiap level.':''}</p>`;
+  const kat=['Belum tercapai','Belum tercapai (mendekati)','Tercapai','Tercapai dengan sangat baik'];
+  const tl=['Pembelajaran ulang dan pendampingan intensif, lalu asesmen ulang','Penguatan bagian yang belum dikuasai, tugas tambahan, lalu asesmen ulang','Lanjut ke TP berikutnya','Pengayaan atau menjadi tutor sebaya'];
+  h+='<table class="lebar"><thead><tr><th>Level</th><th>Interval Nilai</th><th>Kategori</th><th>Tindak Lanjut</th></tr></thead><tbody>'
+    +L.map((l,i)=>`<tr><td>${l.n}. ${E(l.nama)}</td><td style="text-align:center">${rng(l)}</td><td>${kat[i]}</td><td>${tl[i]}</td></tr>`).join('')+'</tbody></table>';
+  return h;
+}
+function ul(a){ return '<ul style="margin:0 0 0 16px;padding:0">'+a.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>'; }
+function body(items,bt,L){
+  const units=(items||[]).filter(u=>u.kind==='unit'&&u.tps.length), nSem=new Set(units.map(u=>u.sem)).size;
+  let h='', lastSem=null, n=0;
+  const head={
+    rubrik:'<th style="width:6%">Kode</th><th style="width:22%">Tujuan Pembelajaran</th>'+(L?L.map(l=>`<th>${E(l.nama)}<br>(${rng(l)})</th>`).join(''):''),
+    interval:`<th style="width:6%">Kode</th><th style="width:26%">Tujuan Pembelajaran</th><th style="width:20%">Bukti / Teknik Penilaian</th><th>Kriteria Tercapai${L?' (nilai ≥ '+L[2].lo+')':''}</th><th style="width:20%">Tindak Lanjut</th>`,
+    deskripsi:'<th style="width:6%">Kode</th><th style="width:26%">Tujuan Pembelajaran</th><th>Kriteria Tercapai<br>(semua terpenuhi)</th><th>Belum Tercapai<br>(perlu pendampingan)</th>'
+  }[bt];
+  const span={rubrik:4,interval:3,deskripsi:2}[bt];
+  units.forEach(u=>{
+    if(nSem>1&&u.sem!==lastSem){ lastSem=u.sem; h+=`<p style="margin:16px 0 2px;font-weight:700;letter-spacing:.04em;color:#1e3a8a">SEMESTER ${E(semLabel(u.sem).toUpperCase())}</p>`; }
+    h+=`<h3>${E(u.title)}</h3>${u.materi?'<p>'+E(u.materi)+'</p>':''}<table class="lebar"><thead><tr>${head}</tr></thead><tbody>`;
+    u.tps.forEach(tp=>{
+      n++; const c=KK.res[n], kode=E(tp.kode||('TP '+n)), t=E(tp.text);
+      if(!c){ h+=`<tr class="kk-miss"><td>${kode}</td><td>${t}</td><td colspan="${span}" style="color:#b45309"><i>Belum tersusun. Tekan Susun KKTP untuk melengkapi.</i></td></tr>`; return; }
+      if(bt==='rubrik') h+=`<tr><td>${kode}</td><td>${t}</td><td>${E(c.l1)}</td><td>${E(c.l2)}</td><td>${E(c.l3)}</td><td>${E(c.l4)}</td></tr>`;
+      else if(bt==='interval') h+=`<tr><td>${kode}</td><td>${t}</td><td>${E(c.bukti)}</td><td>${E(c.kriteria)}</td><td>${E(c.tindak)}</td></tr>`;
+      else h+=`<tr><td>${kode}</td><td>${t}</td><td>${ul(c.tercapai)}</td><td>${ul(c.belum)}</td></tr>`;
+    });
+    h+='</tbody></table>';
+  });
+  return h;
+}
+function kkMissing(){ return KK.cur?flat(KK.cur.items).filter(x=>!KK.res[x.n]).length:0; }
+function kkLabel(){
+  const b=$('kkgen'); if(KK.busy) return;
+  const same=KK.cur&&KK.sig===kkSig(), done=Object.keys(KK.res).length, miss=kkMissing();
+  b.textContent=(same&&done&&miss)?'Lanjutkan menyusun KKTP ('+miss+' TP tersisa)':'Susun KKTP';
+}
+function kkRender(){
+  const r=KK.cur.row, items=KK.cur.items, bt=bentuk(), L=bt==='deskripsi'?null:levels();
+  const d=$('kkdoc'), sec=document.createElement('section'); sec.className='kk-sec';
+  sec.innerHTML='<h1>KRITERIA KETERCAPAIAN TUJUAN PEMBELAJARAN (KKTP)</h1>'+identRows(r,bt);
+  styleDoc(sec,'atp');
+  const sub=['Tahun Ajaran '+(r.tahun_ajaran||''),(!r.semester||/satu tahun/i.test(r.semester))?'':'Semester '+r.semester].filter(Boolean).join(' · ');
+  sec.querySelectorAll('table.kop .sub').forEach(x=>{ x.textContent=sub; });
+  sec.insertAdjacentHTML('beforeend',ketentuan(bt,L)+'<h2>B. KKTP per Tujuan Pembelajaran</h2>'+body(items,bt,L)+signHTML());
+  d.innerHTML=''; d.appendChild(sec); fillLogos(d); d.hidden=false; $('kkempty').hidden=true;
+  KK.meta={nama_guru:r.nama_guru,mata_pelajaran:r.mata_pelajaran,fase:r.fase,semester:r.semester,tahun_ajaran:r.tahun_ajaran,atp_id:r.id,bentuk:bt,batas_level:[val('kk_l2'),val('kk_l3'),val('kk_l4')].join(','),model:modelDipakai()};
+  const lock=kkMissing()>0;
+  ACT.forEach(id=>{ $(id).disabled=lock&&id!=='kkregen'; }); $('kkclear').disabled=false;
+  kkLabel();
+}
+function setEditKk(on){
+  KK.edit=on; window.KKEDIT=!!on; document.body.classList.toggle('editing',anyEditing());
+  try{ selectImg(null); }catch(e){}
+  $('kkdoc').contentEditable=on?'true':'false'; $('kkedit').textContent=on?'Selesai edit':'Edit';
+  $('kksave').textContent=on?'Simpan perubahan':'Simpan ke database';
+}
+$('kkdoc').addEventListener('input',()=>{ $('kksave').textContent='Simpan perubahan'; });
+$('kkedit').addEventListener('click',()=>setEditKk(!KK.edit));
+
+/* ---------- menyusun dengan AI ---------- */
+async function useId(r){
+  const same=$('guru').value===(r.nama_guru||'');
+  $('guru').value=r.nama_guru||'';
+  if(!same){ $('guru').dispatchEvent(new Event('input',{bubbles:true})); $('guru').dispatchEvent(new Event('change',{bubbles:true})); await new Promise(res=>setTimeout(res,1000)); }
+  $('mapel').value=r.mata_pelajaran||''; if(r.fase) $('fase').value=r.fase; $('tahun').value=r.tahun_ajaran||'';
+}
+async function kkRun(force){
+  if(KK.busy) return;
+  if(!KK.cur){ kst('Pilih ATP lebih dulu.',true); return; }
+  if(!$('kepsek').value.trim()||!$('sekolah').value.trim()){ kst('Nama kepala sekolah dan satuan pendidikan belum diatur admin. Minta admin mengisinya di Portal Admin.',true); return; }
+  const bt=bentuk(), L=levels();
+  if(bt!=='deskripsi'&&!L){ kst('Batas nilai level tidak valid. Isi berurutan dari kecil ke besar (1 sampai 100), mis. 56, 75, 90.',true); return; }
+  const list=flat(KK.cur.items);
+  if(!list.length){ kst('ATP ini tidak memuat tujuan pembelajaran yang bisa dibaca.',true); return; }
+  const sig=kkSig();
+  if(force||sig!==KK.sig){   // mulai dokumen baru: tidak menimpa dokumen tersimpan sebelumnya
+    KK.res={}; KK.sig=sig;
+    { const k0=kkPK(); KK.id=null; pageCopy(k0,kkPK()); }
+    if(bt!=='deskripsi'&&!pageGet(kkPK())){ pageSet(kkPK(),Object.assign({},PAGE_DEF,{orient:'l'})); }   // tabel rubrik/interval lebar: lanskap
+    try{ pageSync(true); }catch(e){}
+  }
+  const todo=list.filter(x=>!KK.res[x.n]);
+  if(!todo.length){ setEditKk(false); kkRender(); kst('Semua TP sudah tersusun. Dokumen diperbarui sesuai pengaturan.'); return; }
+  if(!(await pickKey('KKTP'))) return;
+  try{ localStorage.setItem('rpm_model',$('kk_model').value); }catch(e){}
+  $('model').value=$('kk_model').value;   // modelDipakai() membaca pilihan model dari formulir RPP
+  KK.busy=true; $('kkgen').disabled=true; $('kkregen').disabled=true; $('kkgen').textContent='Menyusun…'; kst('');
+  showLoader(['Menyusun KKTP Anda…','Merumuskan kriteria tiap tujuan pembelajaran…','Menyesuaikan kriteria dengan materi TP…','Hampir selesai, mohon tunggu…']);
+  let err=null;
+  try{
+    await useId(KK.cur.row);
+    const BS=bt==='interval'?8:6, batches=[];
+    for(let i=0;i<todo.length;i+=BS) batches.push(todo.slice(i,i+BS));
+    setEditKk(false); kkRender();
+    for(let i=0;i<batches.length;i++){
+      liveInfo='Bagian '+(i+1)+' dari '+batches.length;
+      let got=null, tries=0;
+      for(;;){
+        try{ got=parseJ(await ask(buildPrompt(batches[i]),'KKTP'+i+'_'+tries)); break; }
+        catch(e){ if(e.aborted||e.status||tries>=1) throw e; tries++; kst('Format hasil kurang tepat, mencoba lagi…'); }
+      }
+      let okN=0;
+      (Array.isArray(got)?got:[]).forEach(o=>{
+        const x=batches[i].find(t=>t.n===parseInt(o&&o.id)); if(!x) return;
+        const c=clean(o,bt); if(c){ KK.res[x.n]=c; okN++; }
+      });
+      kkRender();
+      if(!okN) throw new Error('AI tidak mengembalikan kriteria yang bisa dibaca pada bagian '+(i+1)+'.');
+    }
+    JOB_OK=true;
+  }catch(e){ err=e; }
+  finally{ hideLoader(); KK.busy=false; $('kkgen').disabled=!KK.cur; $('kkregen').disabled=!Object.keys(KK.res).length; kkLabel(); }
+  const miss=kkMissing();
+  if(err){
+    const adaHasil=Object.keys(KK.res).length>0;
+    kst(err.aborted?'Dihentikan. Kriteria yang sudah tersusun tetap ditampilkan.':'Gagal: '+err.message+(adaHasil?' Tekan Lanjutkan menyusun KKTP untuk mengerjakan hanya TP yang belum tersusun (boleh memilih API key lain).':''),!err.aborted);
+    if(!err.aborted) notify(false,'KKTP gagal disusun: '+err.message);
+  }else if(miss){
+    kst(miss+' TP belum tersusun karena AI melewatkannya. Tekan Lanjutkan menyusun KKTP untuk melengkapi.',true);
+  }else{
+    kst('Selesai. Tekan Edit bila ingin menyunting sebelum mengunduh atau menyimpan.');
+    notify(true,'KKTP berhasil disusun. Tekan Edit bila ingin menyunting sebelum mengunduh.');
+    $('kkdoc').scrollIntoView({behavior:'smooth',block:'start'});
+    if(readCfgForm().auto) kkSave(true);
+  }
+}
+$('kkf').addEventListener('submit',e=>{ e.preventDefault(); kkRun(false); });
+$('kkregen').addEventListener('click',()=>{
+  if(Object.keys(KK.res).length&&!confirm('Susun ulang semua kriteria dari awal? Kriteria yang tampil sekarang akan diganti.')) return;
+  kkRun(true);
+});
+
+/* ---------- pilih guru & ATP ---------- */
+async function loadGurus(){
+  const sel=$('kk_guru'), keep=sel.value;
+  sel.innerHTML='<option value="">Memuat daftar guru…</option>';
+  try{
+    const rows=await sb(SB_DST,'/atp_hasil?select=nama_guru&nama_guru=not.is.null&order=nama_guru.asc&limit=1000');
+    const names=[...new Set(rows.map(r=>(r.nama_guru||'').trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'id'));
+    if(!names.length){ sel.innerHTML='<option value="">Belum ada ATP tersimpan</option>'; $('kk_info').textContent='Simpan dulu ATP di menu Buat ATP (tombol Simpan ke database), lalu kembali ke sini.'; return; }
+    sel.innerHTML='<option value="">— Pilih nama guru —</option>'+names.map(n=>`<option value="${E(n).replace(/"/g,'&quot;')}">${E(n)}</option>`).join('');
+    const pick=names.includes(keep)?keep:(names.includes($('guru').value.trim())?$('guru').value.trim():'');
+    if(pick){ sel.value=pick; onGuru(); }
+  }catch(e){ sel.innerHTML='<option value="">Gagal memuat daftar guru</option>'; $('kk_info').textContent='Gagal memuat: '+e.message+(/atp_hasil|relation|404/.test(e.message)?' (jalankan tambah-tabel-atp.sql di Supabase)':''); }
+}
+async function onGuru(){
+  const g=$('kk_guru').value, sa=$('kk_atp'); KK.cur=null; $('kkgen').disabled=true;
+  if(!g){ sa.innerHTML='<option value="">— Pilih guru dulu —</option>'; $('kk_saved').innerHTML=''; return; }
+  sa.innerHTML='<option value="">Memuat…</option>';
+  try{
+    const rows=await sb(SB_DST,`/atp_hasil?select=id,created_at,mata_pelajaran,fase,semester,tahun_ajaran&nama_guru=eq.${encodeURIComponent(g)}&order=created_at.desc&limit=100`);
+    sa.innerHTML='<option value="">— Pilih ATP —</option>'+rows.map(r=>`<option value="${r.id}">${E([r.mata_pelajaran,r.fase,r.semester,r.tahun_ajaran].filter(Boolean).join(' · '))} (${E(new Date(r.created_at).toLocaleDateString('id-ID'))})</option>`).join('');
+    if(rows.length===1){ sa.value=String(rows[0].id); onAtp(); }
+  }catch(e){ sa.innerHTML='<option value="">Gagal memuat ATP</option>'; }
+  savedList();
+}
+async function onAtp(){
+  const id=$('kk_atp').value; KK.cur=null; $('kkgen').disabled=true; kkLabel();
+  if(!id){ $('kk_info').className='hint'; $('kk_info').textContent='Pilih ATP yang sudah disimpan.'; return; }
+  $('kk_info').className='hint'; $('kk_info').textContent='Membaca ATP…';
+  try{
+    const r=(await sb(SB_DST,`/atp_hasil?id=eq.${id}&select=id,nama_guru,mata_pelajaran,fase,semester,tahun_ajaran,atp_markdown,atp_html`))[0];
+    if(!r) throw new Error('ATP tidak ditemukan.');
+    const items=window.atpRead?window.atpRead(r):null;
+    if(!items||!flat(items).length){ $('kk_info').textContent='ATP ini tidak bisa dibaca. Pastikan bagian "C. Alur Tujuan Pembelajaran" memuat tabel dengan kolom Kode dan Tujuan Pembelajaran. Susun ulang ATP bila perlu.'; $('kk_info').className='hint err'; return; }
+    KK.cur={row:r,items:items};
+    const nU=items.filter(i=>i.kind==='unit'&&i.tps.length).length, nT=flat(items).length;
+    $('kk_info').textContent='Terbaca → '+nU+' unit, '+nT+' tujuan pembelajaran. KKTP akan disusun untuk setiap TP, '+Math.ceil(nT/6)+' kali proses AI.';
+    $('kkgen').disabled=false; kkLabel();
+  }catch(e){ $('kk_info').textContent='Gagal membaca ATP: '+e.message; $('kk_info').className='hint err'; }
+}
+$('kk_guru').addEventListener('change',onGuru);
+$('kk_atp').addEventListener('change',onAtp);
+function bentukUI(){
+  const bt=bentuk(); $('kk_lvbox').hidden=bt==='deskripsi';
+  $('kk_bhint').textContent={
+    rubrik:'Tiap TP mendapat deskripsi kriteria pada empat level (Perlu Bimbingan, Cukup, Baik, Sangat Baik). Level Baik = TP tercapai.',
+    interval:'Satu tabel interval nilai berlaku untuk semua TP; tiap TP mendapat bukti yang dinilai, kriteria nilai tercapai, dan tindak lanjut.',
+    deskripsi:'Tiap TP mendapat daftar kriteria tercapai (semuanya harus terpenuhi) dan ciri belum tercapai, tanpa angka.'
+  }[bt];
+  kkLabel();
+}
+document.querySelectorAll('input[name="kk_bentuk"]').forEach(r=>r.addEventListener('change',bentukUI));
+['kk_l2','kk_l3','kk_l4','kk_catatan'].forEach(id=>$(id).addEventListener('input',kkLabel));
+window.kkEnter=function(){
+  const m=$('model').value; if(m&&[...$('kk_model').options].some(o=>o.value===m)) $('kk_model').value=m;
+  bentukUI(); loadGurus();
+};
+
+/* ---------- salin, Word, cetak, kertas ---------- */
+$('kk_page').addEventListener('click',()=>$('pagebtn').click());
+$('kkcopy').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText($('kkdoc').innerText); kst('Teks disalin.'); }catch(e){ kst('Tidak bisa menyalin otomatis. Blok teks lalu salin manual.',true); } });
+$('kkword').addEventListener('click',()=>{
+  const css=DOC_CSS+wordPage();
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>${css}</style></head><body><div class="Section1">${docForWord($('kkdoc'))}</div></body></html>`;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff',html],{type:'application/msword'}));
+  a.download='KKTP_'+(bersih(KK.meta&&KK.meta.mata_pelajaran)||'mapel').slice(0,60)+'.doc'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$('kkprint').addEventListener('click',()=>{
+  if(_titleAsli===null) _titleAsli=document.title;
+  document.title=['KKTP',KK.meta&&KK.meta.mata_pelajaran,KK.meta&&KK.meta.nama_guru].map(bersih).filter(Boolean).join('_').slice(0,140);
+  window.print();
+});
+$('kkclear').addEventListener('click',()=>{
+  if(!confirm('Kosongkan KKTP di layar? Yang sudah tersimpan di database tidak terhapus.')) return;
+  $('kkdoc').innerHTML=''; $('kkdoc').hidden=true; $('kkempty').hidden=false; KK.id=null; KK.tok='t'+Date.now().toString(36); KK.meta=null; KK.res={}; KK.sig='';
+  setEditKk(false); ACT.forEach(id=>$(id).disabled=true); $('kkclear').disabled=true; kst(''); kkLabel();
+});
+
+/* ---------- simpan & dokumen tersimpan (tabel kktp_hasil) ---------- */
+const TBL_MSG=' Tabel kktp_hasil belum ada: jalankan tambah-tabel-kktp.sql di Supabase.';
+async function kkSave(auto){
+  if(!KK.meta) return;
+  try{ await migrateAll([$('kkdoc')]); }catch(e){}
+  const c=stripLogos($('kkdoc')); c.querySelectorAll('.sign img').forEach(i=>i.remove());
+  const body=Object.assign({kepala_sekolah:$('kepsek').value.trim(),satuan_pendidikan:$('sekolah').value.trim(),kktp_html:c.innerHTML},KK.meta);
+  const b=$('kksave'); b.disabled=true;
+  try{
+    let row=null;
+    if(KK.id){ const r=await sb(SB_DST,`/kktp_hasil?id=eq.${KK.id}`,{method:'PATCH',headers:{Prefer:'return=representation'},body:Object.assign(body,{updated_at:new Date().toISOString()})}); row=r&&r[0]; }
+    if(!row){ const r=await sb(SB_DST,'/kktp_hasil',{method:'POST',headers:{Prefer:'return=representation'},body}); row=r&&r[0]; }
+    if(row&&row.id){ const k0=kkPK(); KK.id=row.id; pageCopy(k0,kkPK()); }
+    $('kksave').textContent='Simpan ke database'; kst('Tersimpan ke database.');
+    if(!auto||$('resov').classList.contains('on')) notify(true,'KKTP tersimpan ke database.');
+    savedList();
+  }catch(e){
+    const h=/relation|does not exist|schema cache|404|row-level|policy|permission/i.test(e.message)?TBL_MSG:'';
+    kst('Gagal menyimpan ke database: '+e.message+h,true); notify(false,'Gagal menyimpan ke database: '+e.message+h);
+  }finally{ b.disabled=false; }
+}
+$('kksave').addEventListener('click',()=>kkSave(false));
+const BN={rubrik:'Rubrik',interval:'Interval nilai',deskripsi:'Deskripsi kriteria'};
+async function savedList(){
+  const box=$('kk_saved'), g=$('kk_guru').value; if(!g){ box.innerHTML=''; return; }
+  try{
+    const rows=await sb(SB_DST,`/kktp_hasil?select=id,created_at,mata_pelajaran,fase,semester,tahun_ajaran,bentuk&nama_guru=eq.${encodeURIComponent(g)}&order=created_at.desc&limit=50`);
+    box.innerHTML=rows.length?rows.map(r=>`<div class="item"><div><b>${E(r.mata_pelajaran||'-')} · ${E(r.fase||'')}</b><small>${E(BN[r.bentuk]||'')} · ${E(r.tahun_ajaran||'')} · ${E(new Date(r.created_at).toLocaleString('id-ID'))}</small></div><div class="acts"><button type="button" class="ghost" data-kkopen="${r.id}">Buka</button><button type="button" class="ghost del" data-kkdel="${r.id}">Hapus</button></div></div>`).join(''):'<p class="hint">Belum ada KKTP tersimpan untuk guru ini.</p>';
+  }catch(e){ box.innerHTML=`<p class="hint err">Gagal memuat daftar tersimpan: ${E(e.message)}${/kktp_hasil|relation|404/.test(e.message)?' (jalankan tambah-tabel-kktp.sql di Supabase)':''}</p>`; }
+}
+$('kk_saved').addEventListener('click',async e=>{
+  const o=e.target.closest('[data-kkopen]'), d=e.target.closest('[data-kkdel]');
+  try{
+    if(d){ if(!confirm('Hapus KKTP ini dari database?')) return; await sb(SB_DST,`/kktp_hasil?id=eq.${d.dataset.kkdel}`,{method:'DELETE'}); if(KK.id==d.dataset.kkdel) KK.id=null; savedList(); return; }
+    if(!o) return;
+    const r=(await sb(SB_DST,`/kktp_hasil?id=eq.${o.dataset.kkopen}&select=*`))[0]; if(!r) return;
+    const dd=$('kkdoc'); dd.innerHTML=r.kktp_html||''; fillLogos(dd);
+    dd.querySelectorAll('.sign .sp').forEach((el,i)=>{ el.innerHTML=sigTag(i); });
+    KK.id=r.id; KK.res={}; KK.sig='';
+    const rb=document.querySelector('input[name="kk_bentuk"][value="'+(r.bentuk||'rubrik')+'"]'); if(rb) rb.checked=true;
+    const bl=String(r.batas_level||'').split(','); if(bl.length===3){ $('kk_l2').value=bl[0]; $('kk_l3').value=bl[1]; $('kk_l4').value=bl[2]; }
+    bentukUI();
+    dd.hidden=false; $('kkempty').hidden=true; setEditKk(false);
+    KK.meta={nama_guru:r.nama_guru,mata_pelajaran:r.mata_pelajaran,fase:r.fase,semester:r.semester,tahun_ajaran:r.tahun_ajaran,atp_id:r.atp_id,bentuk:r.bentuk,batas_level:r.batas_level,model:r.model};
+    ACT.forEach(id=>{ $(id).disabled=false; }); $('kkregen').disabled=true; $('kkclear').disabled=false;
+    kst('KKTP tersimpan dibuka. Tekan Edit untuk menyunting.');
+  }catch(x){ kst('Gagal: '+x.message,true); }
+});
+bentukUI();
 })();
 
 </script>
